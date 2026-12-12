@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Doctor · Pacients</title>
+<title>Bitsxela · Pacients</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700&display=swap">
@@ -132,6 +132,16 @@ th{font-weight:500}
 .need.has .meter,.need.has .msg{background:#dcdada}
 select:focus-visible,.btn:focus-visible,#list button:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
 
+/* pestanyes (mateixa barra que /informacio) */
+body{grid-template-rows:auto 1fr}
+header{grid-column:1/-1;background:var(--card);box-shadow:0 1px 0 var(--line);position:relative;z-index:1}
+header nav{margin:0;padding:0 28px;display:flex;gap:4px}
+header a{display:block;padding:14px 16px;line-height:20px;font-size:15px;font-weight:500;color:var(--text);text-decoration:none;border-bottom:3px solid transparent}
+header a:hover{color:var(--brand)}
+header a[aria-current="page"]{color:var(--brand);border-bottom-color:var(--brand)}
+header a.brand{font-weight:600;font-size:19px;line-height:26px;color:var(--brand);letter-spacing:-.02em;padding:11px 16px 11px 0;margin-right:12px}
+header a:focus-visible{outline:2px solid var(--brand);outline-offset:-2px}
+
 /* nova visita */
 dialog{border:1px solid var(--line);border-radius:14px;padding:18px 20px;width:min(560px,92vw)}
 dialog::backdrop{background:rgba(20,30,50,.3)}
@@ -143,6 +153,14 @@ dialog .check{flex-direction:row;align-items:center;gap:6px;font-size:14px;color
 </style>
 </head>
 <body>
+
+<header>
+  <nav aria-label="Seccions">
+    <a href="/" class="brand">bitsxela</a>
+    <a href="/dashboard" aria-current="page">Dashboard</a>
+    <a href="/informacio">Com funciona el model</a>
+  </nav>
+</header>
 
 <aside>
   <input id="search" type="search" placeholder="Cerca" aria-label="Cerca pacient">
