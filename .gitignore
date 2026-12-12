@@ -1,2 +1,5 @@
 node_modules/*
 package-lock.json
+
+# Dades reals de pacients (PRO-ACT): no han d'anar al repositori
+src/public/data/
