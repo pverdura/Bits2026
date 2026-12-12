@@ -1,5 +1,5 @@
 div.canva {
-    background-color: #E0E0E0;
+    background-color: #fff;
     position: fixed;
     padding:0;
     margin:0;
@@ -11,11 +11,10 @@ div.canva {
 
 div.img_container {
     height: 100%;
-    background-color: #fff;
-    margin-right: 5vw;
-    padding: 8vw;
+    background-color: #af292e;
     border: none;
-    padding-top: 60vh;
+    float: left;
+    width: 50vw;
 }
 
 div.menu {
@@ -25,14 +24,36 @@ div.menu {
     align-items: center;
 }
 
+div.center {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+h1.logo {
+    color: #af2926;
+    background-color: #fff;
+    font-family: sans-serif;
+    font-size: 70px;
+    border-radius: 2px;
+    padding-top: 12px;
+    padding-bottom: 12px;
+    padding-left: 60px;
+    padding-right: 60px;
+}
+
 button.menu {
     border: none;
-    border-radius: 5px;
-    font-size: 33px;
-    font-weight: 400;
+    border-radius: 2px;
+    font-size: 35px;
+    font-weight: 500;
     color: #fff;
+    font-family: sans-serif;
     background: #af292e;
-    padding: 5vh 10vw;
+    padding-top: 20px;
+    padding-bottom: 20px;
+    padding-left: 50px;
+    padding-right: 50px;
     margin: 8vh 2vw;
     cursor: pointer;
 }
@@ -42,5 +63,8 @@ button.menu:hover {
 }
 
 img.menu {
-    width: 25vw;
+    width: 13vw;
+    margin: 3vw;
+    margin-top: 3vw;
 }
+
