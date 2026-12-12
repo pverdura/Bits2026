@@ -3,7 +3,7 @@ const {
 } = require('./app');
 
 const PORT = 8080;
-var id = 0;
+var _id = 0;
 
 app.listen(PORT, () => {
     console.log(`Servidor escoltant en el port ${PORT}`);
@@ -23,7 +23,7 @@ app.get('/doctor', (req, res) => {
 
 // Llistat de pacients
 app.get('/doctor/pacients', (req, res) => {
-    req.render('llistat');
+    res.render('llistat');
     return res;
 });
 
@@ -34,7 +34,7 @@ app.get('/pacient', (req, res) => {
 });
 
 // Dashboard amb la informació del pacient
-app.get(/\/pacient\/info\/\/(.*)/, (req, res) => {
+app.get(/\/pacient\/info\/(.*)/, (req, res) => {
     const id = req.params[0];
 
     res.render('informacio', {id});
@@ -42,7 +42,7 @@ app.get(/\/pacient\/info\/\/(.*)/, (req, res) => {
 });
 
 // Dashboard amb el formulari del pacient
-app.get(\/pacient\/\form\/\/(.*)/, (req, res) => {
+app.get(/\/pacient\/form\/(.*)/, (req, res) => {
     const id = req.params[0];
 
     res.render('formulari', {id});
