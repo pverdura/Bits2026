@@ -12,6 +12,7 @@
   /* Estil pres de idibell.cat: Libre Franklin, vermell #af292e, granat #4e1017, grisos neutres, cantonades rectes. */
   --bg:#f4f4f4; --card:#fff; --line:#e2e0e0; --grid:#eeecec;
   --text:#3a3a3a; --text2:#676868; --brand:#af292e; --brand-dark:#4e1017; --tint:#f8eeee; --ink:#3a3a3a;
+  --level-0:#ad292e; --level-1:#c25f63; --level-2:#d69497; --level-3:#ebcacb;
   --tube:#257de0; --niv:#f47230;
   --ok:#2e7d4f; --ok-bg:#e6f4ec; --warn:#a2650c; --warn-bg:#fdf3e1; --crit:#af292e; --crit-bg:#fbe9e7;
 }
@@ -423,7 +424,7 @@ function visitsTable(p) {
   const cell = v => isNum(v) ? v : "–";
   const rows = p.visits.map((v, i) => `<tr data-i="${i}" class="${i === vi ? "viewing" : ""}">
       <td>${fmtDate(v.date)}</td>
-      ${QS.map(q => `<td>${cell(v["q" + q])}</td>`).join("")}
+      ${QS.map(q => `<td style="background:var(--level-${cell(v['q'+q])});border-left:1px solid #fff;text-align:center;width:20pt">${cell(v["q" + q])}</td>`).join("")}
       <td><b>${cell(total(v))}</b></td>
       <td>${isNum(v.weight) ? num(v.weight) + " kg" : "–"}</td>
       <td>${isNum(v.fvc) ? Math.round(v.fvc) + "%" : "–"}</td>

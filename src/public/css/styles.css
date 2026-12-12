@@ -12,8 +12,8 @@ div.canva {
 div.img_container {
     height: 100%;
     background-color: #fff;
-    margin-right: 10vw;
-    padding: 30px;
+    margin-right: 5vw;
+    padding: 8vw;
     border: none;
     padding-top: 60vh;
 }
@@ -33,7 +33,7 @@ button.menu {
     color: #fff;
     background: #af292e;
     padding: 5vh 10vw;
-    margin: 3vh 2vw;
+    margin: 8vh 2vw;
     cursor: pointer;
 }
 
@@ -42,5 +42,5 @@ button.menu:hover {
 }
 
 img.menu {
-    width: 20vw;
+    width: 25vw;
 }
