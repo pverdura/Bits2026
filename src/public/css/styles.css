@@ -7,10 +7,8 @@ div.canva {
     position: fixed;
     padding:0;
     margin:0;
-
     top:0;
     left:0;
-
     width: 100%;
     height: 100%;
 }
@@ -27,18 +25,29 @@ div.menu {
 }
 
 div.sidemenu {
-    width: 15%;
+    width: 15vw;
     height: 100vh;
     float: left;
     overflow: auto;
 }
 
 div.display {
-    width: 85%;
+    width: 84vw;
     height: 100%;
+    margin: 0px;
+    padding: 0px;
+    padding-left: 1vw;
     float: right;
     overflow: auto;
     background-color: #FFFFFF;
+}
+
+div.formulari {
+    float: left;
+}
+
+div.calendari {
+    float: right;
 }
 
 button.menu {
