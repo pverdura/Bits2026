@@ -33,7 +33,7 @@ div.center {
 h1.logo {
     color: #af2926;
     background-color: #fff;
-    font-family: sans-serif;
+    font-family: "Libre Franklin", sans-serif;
     font-size: 70px;
     border-radius: 2px;
     padding-top: 12px;
@@ -48,7 +48,7 @@ button.menu {
     font-size: 35px;
     font-weight: 500;
     color: #fff;
-    font-family: sans-serif;
+    font-family: "Libre Franklin", sans-serif;
     background: #af292e;
     padding-top: 20px;
     padding-bottom: 20px;
