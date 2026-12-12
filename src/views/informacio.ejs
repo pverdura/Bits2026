@@ -34,7 +34,7 @@ header a.brand{font-weight:600;font-size:19px;line-height:26px;color:var(--brand
 header a:focus-visible{outline:2px solid var(--brand);outline-offset:-2px}
 
 main{max-width:1000px;margin:0 auto;padding:28px 28px 70px}
-.lead{font-size:17px;margin-top:10px;max-width:760px}
+.lead{font-size:17px;margin-top:10px;text-align:justify}
 .grid{display:grid;gap:16px}
 .g2{grid-template-columns:1fr 1fr} .g3{grid-template-columns:repeat(3,1fr)}
 @media (max-width:800px){.g2,.g3{grid-template-columns:1fr}}
@@ -49,7 +49,7 @@ main{max-width:1000px;margin:0 auto;padding:28px 28px 70px}
 .stats span{display:block;font-size:12.5px;color:var(--text2)}
 
 /* passos */
-.steps{counter-reset:s;list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.steps{counter-reset:s;list-style:none;margin:0;padding:0;display:grid;gap:12px;text-align:justify}
 .steps li{counter-increment:s;background:var(--card);box-shadow:0 1px 0 var(--line);padding:14px 18px 14px 62px;position:relative}
 .steps li::before{content:counter(s);position:absolute;left:18px;top:14px;width:28px;height:28px;border-radius:50%;
   background:var(--brand);color:#fff;font-weight:600;display:grid;place-items:center;font-size:14px}
@@ -97,14 +97,12 @@ h2[id]{scroll-margin-top:16px}
     <b>sonda d'alimentació</b> o <b>ventilació no invasiva (VNI)</b> en els propers 3, 6 i 12 mesos.
     Fa servir poques dades, les que qualsevol consulta d'ELA recull de rutina.</p>
 
-  <h2 id="historia">Com ho vam fer, en sis passos</h2>
-  <p class="sub">El fil de tot el treball. Cada pas enllaça amb la part de la pàgina que en dona els detalls.</p>
+  <h2 id="historia">Com ho hem fet</h2>
   <ol class="steps" style="margin-top:14px">
     <li><h3>Partim del model de Lizio</h3>
-      <p>La xerrada presentava <b>Lizio et al. 2026</b> com el referent actual per a la gastrostomia: prediu la sonda
-        als 6 mesos amb <b>edat, puntuació bulbar i prova pulmonar</b> (C-index 0,91 en 3 centres italians). El vam triar
-        per la recomanació i perquè fa servir <b>dades fàcils d'aconseguir en una visita</b>, cosa important perquè a la
-        consulta les dades són molt menys completes que en un assaig.</p>
+      <p>En la xerrada ens van presentar <b>Lizio et al. 2026</b> com el referent actual per a la gastrostomia: prediu la sonda
+        als 6 mesos amb <b>edat, puntuació bulbar i prova pulmonar</b> (C-index 0,91 en 3 centres italians). El vam escollir
+        perquè ens ho van recomenar i utilitza <b>dades que no són gaire complicades d'obtenir en una visita</b>.</p>
       <p>Però dona una resposta <b>sí/no</b>, per a un sol horitzó, a partir d'<b>una sola visita</b>, compta els morts
         com a «sense sonda» i no diu res de la VNI. A PRO-ACT ordena bé els pacients (AUROC 0,86 a 6 mesos), però els
         seus riscos surten <b>unes 2,5 vegades massa alts</b>.</p></li>
