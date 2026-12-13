@@ -3,6 +3,11 @@
 Aplicació web per a la predicció de necessitats en pacients amb ELA (sonda d'alimentació i VNI).
 És un servidor Node amb Express: serveix les vistes EJS de `src/views` i els fitxers estàtics de `src/public`.
 
+> **Per executar-ho cal demanar-nos les dades.** El repositori no inclou dades de pacients (PRO-ACT, acord d'ús de
+> dades): sense `src/public/data/patients.json` el dashboard no mostra cap pacient, i per tornar a entrenar els models
+> de `model/` calen els fitxers de PRO-ACT. Escriviu-nos i us els facilitem (vegeu «Dades dels pacients» i
+> `model/README.md`).
+
 ## Requisits
 
 - Node.js 18 o superior (provat amb Node 26)
@@ -12,6 +17,7 @@ Aplicació web per a la predicció de necessitats en pacients amb ELA (sonda d'a
 
 ```bash
 npm install
+# abans d'arrencar, copia les dades que us haurem passat a src/public/data/patients.json
 npm start
 ```
 
