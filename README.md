@@ -91,7 +91,7 @@ Sense aquest fitxer la pàgina mostra un avís que no ha pogut llegir les dades.
 
 ## Limitacions actuals
 
-- **Model:** s'ha entrenat i validat només amb pacients d'assajos clínics (PRO-ACT), sense validació externa; prediu quan s'arriba a la necessitat (pes −10%, FVC < 50%) i no la data del procediment ni el mes exacte, i infravalora el risc 2–5 punts en pacients bulbars, grans i ràpids, de manera que cal recalibrar-lo amb pacients de cada hospital abans de fer-lo servir.
+- S'ha entrenat i validat només amb pacients d'assajos clínics (PRO-ACT), sense validació externa; prediu el risc d'arribar a la necessitat en un rang de mesos i no la data ni el mes exacte, els pacients bulbars, grans i ràpids estan poc representats.
 - El botó «Nova visita +» afegeix la visita només a la memòria del navegador: es perd en recarregar i no calcula cap predicció nova.
-- La tipografia (Libre Franklin) es carrega de Google Fonts; sense connexió es fa servir la lletra del sistema.
-- No hi ha autenticació d'usuaris.
+- Afegir un servei d'autenticació d'usuaris
+- Emmagatzemar les dades dels pacients en una base de dades encriptada.
