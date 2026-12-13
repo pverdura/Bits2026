@@ -19,9 +19,3 @@ app.get('/dashboard', (req, res) => {
     res.render('dashboard');
     return res;
 });
-
-// Dashboard amb la informació de l'algorisme
-app.get('/informacio', (req, res) => {
-    res.render('informacio');
-    return res;
-});
