@@ -8,31 +8,21 @@
         <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700&display=swap">
 	</head>
     <body>
-        <div class="canva menu">            
-            <div class="img_container" style="padding-top:40vh">
-                <div class="center" style="display:flex;margin-top:16vh">
-                    <h1 class="logo"> bitsxela </h1>
-                </div>
-                <div style="margin-top:5vh;margin-bottom:7vh" class="center">
-                    <img src="/img/idibell-logo.svg" class="menu">
-                    <img src="/img/bits-logo.png" class="menu">
+        <div class="canva">
+            <div class="img_container">
+                <h1 class="logo">bitsxela</h1>
+                <div class="logos">
+                    <img src="/img/idibell-logo.svg" class="menu idibell" alt="IDIBELL">
+                    <img src="/img/bits-logo.png" class="menu bits" alt="bitsxlaMarató">
                 </div>
             </div>
-            <div style="float:right;width:50vw">
-                <div class="center" style="margin-bottom:5vh">
-                    <form>
-                        <button class="menu" formaction="/dashboard" formmethod="get">
-                            Dashboard
-                        </button>
-                    </form>
-                </div>
-                <div class="center">
-                    <form>
-                        <button class="menu" formaction="/informacio" formmethod="get">
-                            Informació
-                        </button>
-                    </form>
-                </div>
+            <div class="buttons">
+                <form>
+                    <button class="menu" formaction="/dashboard" formmethod="get">Dashboard</button>
+                </form>
+                <form>
+                    <button class="menu" formaction="/informacio" formmethod="get">Informació</button>
+                </form>
             </div>
         </div>
 	</body>

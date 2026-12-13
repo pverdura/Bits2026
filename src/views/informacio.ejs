@@ -39,7 +39,7 @@ main{max-width:1000px;margin:0 auto;padding:28px 28px 70px}
 .g2{grid-template-columns:1fr 1fr} .g3{grid-template-columns:repeat(3,1fr)}
 @media (max-width:800px){.g2,.g3{grid-template-columns:1fr}}
 .card{background:var(--card);border-radius:2px;box-shadow:0 1px 0 var(--line);padding:16px 18px;min-width:0}
-.card.tube{border-top:4px solid var(--tube)} .card.niv{border-top:4px solid var(--niv)}
+.card.tube{border-top:4px solid var(--tube)} .card.niv{border-top:4px solid var(--niv)} .card.first{border-top:4px solid var(--text)} .card.lizio{border-top:4px solid #000}
 .card h3{margin-bottom:6px}
 .card ul{margin:8px 0 0;padding-left:18px} .card li{margin:3px 0}
 .label{font-size:12.5px;color:var(--text2);text-transform:uppercase;letter-spacing:.04em;margin-top:12px}
@@ -47,12 +47,18 @@ main{max-width:1000px;margin:0 auto;padding:28px 28px 70px}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
 .stats div{background:var(--bg);padding:10px 12px}
 .stats span{display:block;font-size:12.5px;color:var(--text2)}
+.results .stats{grid-template-columns:1fr}
+.results .stats div{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.results .num{font-size:24px;white-space:nowrap}
 
 /* passos */
 .steps{counter-reset:s;list-style:none;margin:0;padding:0;display:grid;gap:12px;text-align:justify}
-.steps li{counter-increment:s;background:var(--card);box-shadow:0 1px 0 var(--line);padding:14px 18px 14px 62px;position:relative}
-.steps li::before{content:counter(s);position:absolute;left:18px;top:14px;width:28px;height:28px;border-radius:50%;
+.steps > li{counter-increment:s;background:var(--card);box-shadow:0 1px 0 var(--line);padding:14px 18px 14px 62px;position:relative}
+.steps > li ul{margin:8px 0 0;padding-left:20px}
+.steps > li ul li{margin:4px 0}
+.steps > li::before{content:counter(s);position:absolute;left:18px;top:14px;width:28px;height:28px;border-radius:50%;
   background:var(--brand);color:#fff;font-weight:600;display:grid;place-items:center;font-size:14px}
+.steps .card{background:var(--bg);box-shadow:none;text-align:left}
 
 /* esquema mes a mes */
 .flow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px}
@@ -94,7 +100,7 @@ h2[id]{scroll-margin-top:16px}
 <main>
   <h1>Com funciona el model</h1>
   <p class="lead">A cada visita, el model estima la probabilitat que un pacient amb ELA arribi a necessitar
-    <b>sonda d'alimentació</b> o <b>ventilació no invasiva (VNI)</b> en els propers 3, 6 i 12 mesos.
+    <b>gastrostomia</b> o <b>ventilació no invasiva (VNI)</b> en els propers 3, 6 i 12 mesos, i <b>quina de les dues arribarà primer</b>.
     Fa servir poques dades, les que qualsevol consulta d'ELA recull de rutina.</p>
 
   <h2 id="historia">Com ho hem fet</h2>
@@ -103,6 +109,14 @@ h2[id]{scroll-margin-top:16px}
       <p>En la xerrada ens van presentar <b>Lizio et al. 2026</b> com el referent actual per a la gastrostomia: prediu la sonda
         als 6 mesos amb <b>edat, puntuació bulbar i prova pulmonar</b> (C-index 0,91 en 3 centres italians). El vam escollir
         perquè ens ho van recomenar i utilitza <b>dades que no són gaire complicades d'obtenir en una visita</b>.</p>
+      <div class="card lizio" style="margin-top:10px">
+        <h3>Model de Lizio (3 dades)</h3>
+        <ul>
+          <li>Edat: l'edat a la visita.</li>
+          <li>Puntuació bulbar: parla + salivació + deglució de l'ALSFRS-R (preguntes 1 a 3, de 0 a 12).</li>
+          <li>Prova pulmonar: FVC, en % del valor esperat.</li>
+        </ul>
+      </div>
       <p>Però dona una resposta <b>sí/no</b>, per a un sol horitzó, a partir d'<b>una sola visita</b>, compta els morts
         com a «sense sonda» i no diu res de la VNI. A PRO-ACT ordena bé els pacients (AUROC 0,86 a 6 mesos), però els
         seus riscos surten <b>unes 2,5 vegades massa alts</b>.</p></li>
@@ -116,6 +130,41 @@ h2[id]{scroll-margin-top:16px}
         <li><b>Sonda i també VNI:</b> el mateix disseny per a les dues intervencions. La xerrada ho assenyalava com el buit
           actual: «prediccions fetes una sola vegada, amb nutrició i respiració per separat».</li>
       </ul>
+      <div id="dades">
+      <p style="margin-top:10px"><b>Quines dades fa servir:</b> només dades de la visita actual i de les anteriors. A més del valor d'avui, el model mira <b>a quina velocitat
+        empitjora</b> el pacient: des dels primers símptomes i en els darrers 6 mesos.</p>
+      <div class="grid g2" style="margin-top:14px">
+        <div class="card tube">
+          <h3>Sonda (9 dades)</h3>
+          <ul>
+            <li>Parla + salivació (preguntes 1 + 2 de l'ALSFRS-R)</li>
+            <li>Deglució avui (pregunta 3)</li>
+            <li>Prova pulmonar (FVC, % de l'esperat)</li>
+            <li><b>Velocitat de pèrdua de parla + salivació des dels primers símptomes</b></li>
+            <li><b>La mateixa velocitat en els darrers 6 mesos</b></li>
+            <li><b>Tendència del pes (% per mes)</b></li>
+            <li><b>Pes perdut fins ara (%)</b></li>
+            <li><b>Índex de massa corporal</b></li>
+            <li><b>Mesos des dels primers símptomes</b></li>
+          </ul>
+        </div>
+        <div class="card niv">
+          <h3>VNI (7 dades)</h3>
+          <ul>
+            <li>Prova pulmonar (FVC, % de l'esperat)</li>
+            <li>Dificultat per respirar (preguntes de dispnea + ortopnea)</li>
+            <li><b>Velocitat de caiguda de l'FVC des dels primers símptomes</b></li>
+            <li><b>La mateixa velocitat en els darrers 6 mesos</b></li>
+            <li><b>Velocitat de caiguda de l'ALSFRS-R total des dels primers símptomes</b></li>
+            <li><b>La mateixa velocitat en els darrers 6 mesos</b></li>
+            <li><b>Mesos des dels primers símptomes</b></li>
+          </ul>
+        </div>
+      </div>
+      <p class="small muted" style="margin-top:10px"><b>Deixades fora a propòsit:</b> l'edat (no millora la predicció),
+        la medicació (a PRO-ACT sobretot indica de quin assaig ve el pacient, no l'efecte del fàrmac) i les preguntes que
+        indiquen que el procediment ja s'ha fet (5b i 12).</p>
+      </div>
       <p style="margin-top:8px">Primera versió, predint l'<b>inici</b> del procediment: AUROC a 12 mesos <b>0,84 (sonda)</b> i
         <b>0,71 (VNI)</b>. → <a href="#calcul">Com calcula el risc</a></p></li>
     <li><h3>Prediem la necessitat, no el procediment</h3>
@@ -127,8 +176,30 @@ h2[id]{scroll-margin-top:16px}
           (AUROC 12 mesos 0,77 contra 0,79).</li>
         <li><b>VNI:</b> la prova pulmonar (FVC) baixa per sota del <b>50%</b>, el llindar habitual de les guies.</li>
       </ul>
+      <div id="prediu">
+      <p style="margin-top:10px"><b>Què prediu:</b> hi ha tres models: un per a cada intervenció i un de conjunt que diu quina
+        necessitat arribarà primer. Tots prediuen el moment en què el pacient <b>arriba al llindar de necessitat</b>, no la
+        data del procediment (que també depèn de la decisió del pacient i de l'equip).</p>
+      <div class="grid g3" style="margin-top:10px">
+        <div class="card tube">
+          <h3>Necessitat de gastrostomia</h3>
+          <p>El pes baixa un <b>10% o més</b> respecte del primer pes registrat.</p>
+        </div>
+        <div class="card niv">
+          <h3>Necessitat de VNI</h3>
+          <p>La prova pulmonar (<b>FVC</b>) baixa per sota del <b>50%</b> del valor esperat.</p>
+          <p class="small muted">Només pacients amb l'escala ALSFRS-R revisada que encara no porten VNI.</p>
+        </div>
+        <div class="card first">
+          <h3>Quina arribarà primer?</h3>
+          <p>La probabilitat que la necessitat de <b>VNI</b> arribi abans que la de <b>sonda</b>, o al revés, tenint en compte
+            que el pacient pot morir abans.</p>
+          <p class="small muted">Només mentre el pacient no ha arribat a cap de les dues.</p>
+        </div>
+      </div>
+      </div>
       <p style="margin-top:8px">Models finals: AUROC a 12 mesos <b>0,79 (sonda)</b> i <b>0,85 (VNI)</b>. La VNI passa a ser molt
-        més predictible que amb la data d'inici (0,71). → <a href="#prediu">Què prediu</a>, <a href="#resultats">Com de bé funciona</a></p></li>
+        més predictible que amb la data d'inici (0,71). → <a href="#resultats">Com de bé funciona</a></p></li>
     <li><h3>Proves d'ablació i de biaixos</h3>
       <ul>
         <li><b>Ablació:</b> traiem cada dada d'una en una, reentrenem i mesurem quanta AUROC es perd, amb interval de
@@ -144,6 +215,14 @@ h2[id]{scroll-margin-top:16px}
           <tbody>
             <tr><td>Ablació</td><td>Les puntuacions de la visita i la velocitat des dels símptomes porten gairebé tota la
               informació. L'edat no aporta res. (Feta amb els models d'inici del procediment.)</td><td>Poques dades</td></tr>
+            <tr><td>Finestra de la velocitat recent</td><td>Calcular-la amb 12 mesos o amb totes les visites anteriors, en lloc
+              dels darrers 6 mesos, guanya 0,001 d'AUROC com a molt (sonda 0,792 → 0,793; VNI 0,851 → 0,853). Les dues
+              velocitats s'assemblen molt (correlació 0,87–0,93).</td><td>Mantenim els darrers 6 mesos</td></tr>
+            <tr><td>Quin arriba primer?</td><td>Un model conjunt (sonda, VNI i mort, 3.883 pacients) encerta quina necessitat
+              arriba primer amb una AUROC de 0,79, contra 0,75 combinant els dos models separats i 0,74 mirant només l'FVC.
+              La VNI arriba primer el doble de vegades que la sonda, i quan hi ha totes dues les separen uns 1,8 mesos.
+              Els models separats no serveixen per a aquesta pregunta: sobreestimen la probabilitat que cada necessitat arribi primer
+              (32% i 42%, contra 17% i 35%).</td><td>Al dashboard, columna «Quina arribarà primer?»</td></tr>
             <tr><td>Medicació</td><td>Indica de quin assaig ve el pacient, no l'efecte del fàrmac: VNI −0,003; sonda només
               +0,004 dins d'un mateix assaig.</td><td>Fora del model</td></tr>
             <tr><td>Edat</td><td>Treure-la costa 0,001–0,002 i permet fer servir un 10–15% més de pacients.</td><td>Fora del model</td></tr>
@@ -179,59 +258,9 @@ h2[id]{scroll-margin-top:16px}
           encara no fets.</li>
       </ul></li>
     <li><h3>Què queda pendent</h3>
-      <p>Validació externa, recalibratge local, utilitat clínica, l'avís de sonda amb la deglució, quin esdeveniment arriba
-        primer i l'informe segons TRIPOD-AI. → <a href="#pendent">Què queda pendent</a></p></li>
+      <p>Validació externa, recalibratge local, utilitat clínica, l'avís de sonda amb la deglució, les mètriques del model
+        conjunt corregides per censura i l'informe segons TRIPOD-AI. → <a href="#pendent">Què queda pendent</a></p></li>
   </ol>
-
-  <h2 id="prediu">Què prediu</h2>
-  <p>Hi ha dos models, un per a cada intervenció. Tots dos prediuen el moment en què el pacient <b>arriba al llindar
-    de necessitat</b>, no la data del procediment (que també depèn de la decisió del pacient i de l'equip).</p>
-  <div class="grid g2" style="margin-top:14px">
-    <div class="card tube">
-      <h3>Necessitat de sonda d'alimentació</h3>
-      <p>El pes baixa un <b>10% o més</b> respecte del primer pes registrat.</p>
-    </div>
-    <div class="card niv">
-      <h3>Necessitat de VNI</h3>
-      <p>La prova pulmonar (<b>FVC</b>) baixa per sota del <b>50%</b> del valor esperat.</p>
-      <p class="small muted">Només pacients amb l'escala ALSFRS-R revisada que encara no porten VNI.</p>
-    </div>
-  </div>
-
-  <h2 id="dades">Quines dades fa servir</h2>
-  <p>Només dades de la visita actual i de les anteriors. A més del valor d'avui, el model mira <b>a quina velocitat
-    empitjora</b> el pacient: des dels primers símptomes i en els darrers 6 mesos.</p>
-  <div class="grid g2" style="margin-top:14px">
-    <div class="card tube">
-      <h3>Sonda (9 dades)</h3>
-      <ul>
-        <li>Parla + salivació (preguntes 1 + 2 de l'ALSFRS-R)</li>
-        <li>Velocitat de pèrdua de parla + salivació des dels primers símptomes</li>
-        <li>La mateixa velocitat en els darrers 6 mesos</li>
-        <li>Deglució avui (pregunta 3)</li>
-        <li>Prova pulmonar (FVC, % de l'esperat)</li>
-        <li>Tendència del pes (% per mes)</li>
-        <li>Pes perdut fins ara (%)</li>
-        <li>Índex de massa corporal</li>
-        <li>Mesos des dels primers símptomes</li>
-      </ul>
-    </div>
-    <div class="card niv">
-      <h3>VNI (7 dades)</h3>
-      <ul>
-        <li>Prova pulmonar (FVC, % de l'esperat)</li>
-        <li>Velocitat de caiguda de l'FVC des dels primers símptomes</li>
-        <li>La mateixa velocitat en els darrers 6 mesos</li>
-        <li>Dificultat per respirar (preguntes de dispnea + ortopnea)</li>
-        <li>Velocitat de caiguda de l'ALSFRS-R total des dels primers símptomes</li>
-        <li>La mateixa velocitat en els darrers 6 mesos</li>
-        <li>Mesos des dels primers símptomes</li>
-      </ul>
-    </div>
-  </div>
-  <p class="small muted" style="margin-top:10px"><b>Deixades fora a propòsit:</b> l'edat (no millora la predicció),
-    la medicació (a PRO-ACT sobretot indica de quin assaig ve el pacient, no l'efecte del fàrmac) i les preguntes que
-    indiquen que el procediment ja s'ha fet (5b i 12).</p>
 
   <h2 id="calcul">Com calcula el risc</h2>
   <ol class="steps">
@@ -252,10 +281,14 @@ h2[id]{scroll-margin-top:16px}
         </div>
       </div>
       <p style="margin-top:10px">La <b>mort</b> és un resultat a part. Un pacient que mor ja no pot necessitar la sonda:
-        si no ho tinguéssim en compte, el risc sortiria massa alt.</p></li>
+        si no ho tinguéssim en compte, el risc sortiria massa alt.</p>
+      <p>El <b>model conjunt</b> fa el mateix amb quatre resultats cada mes: arriba primer la necessitat de sonda, arriba
+        primer la de VNI, mor abans, o encara res.</p></li>
     <li><h3>Sumem els mesos</h3>
       <p>Combinant els mesos obtenim la probabilitat acumulada d'arribar a la necessitat (abans de morir) als
-        3, 6 i 12 mesos. És la corba que es veu al dashboard.</p></li>
+        3, 6 i 12 mesos. És la corba que es veu al dashboard.</p>
+      <p>Al model conjunt, comparant les dues necessitats als 24 mesos obtenim la probabilitat que la VNI arribi abans que
+        la sonda. És la columna «Quina arribarà primer?» del dashboard.</p></li>
     <li><h3>Es torna a calcular a cada visita</h3>
       <p>Amb cada visita nova les dades canvien i el risc s'actualitza. El model s'ha entrenat amb visites a
         diferents moments de la malaltia, per això funciona sigui quan sigui que el metge vegi el pacient.</p></li>
@@ -270,12 +303,16 @@ h2[id]{scroll-margin-top:16px}
       1 i 99. Els pacients que deixen l'estudi sense cap esdeveniment deixen de comptar a partir d'aquell mes (censura).
       És una regressió, amb un pes per entrada: tan llegible com la fórmula de Lizio et al. 2026. Models més complexos
       (boosted trees, les 12 preguntes de l'ALSFRS-R) milloren com a molt 0,01 d'AUROC.</p>
+    <p class="small">El model conjunt és el mateix tipus de model amb quatre classes (sonda primer, VNI primer, mort, cap) i
+      les dades dels dos models junts (14). Només hi entren pacients a risc de totes dues necessitats (3.883), i el
+      seguiment s'acaba amb l'última visita en què tenim el pes i l'FVC. Si les dues necessitats apareixen el mateix dia,
+      compta com a «VNI primer»: la prova pulmonar ja és sota el 50%.</p>
   </div>
 
   <h2 id="resultats">D'on surt i com de bé funciona</h2>
   <p>Entrenat amb <b>PRO-ACT</b>: dades anònimes de 13.717 pacients de 44 assajos clínics. Avaluat amb pacients que el
     model no havia vist mai (validació creuada de 5 parts, separant per pacient).</p>
-  <div class="grid g2" style="margin-top:14px">
+  <div class="grid g3 results" style="margin-top:14px">
     <div class="card tube">
       <h3>Sonda</h3>
       <div class="stats">
@@ -293,6 +330,17 @@ h2[id]{scroll-margin-top:16px}
         <div><span>Risc predit / observat a 12 mesos</span><div class="num">42% / 42%</div></div>
       </div>
       <p class="small muted" style="margin-top:10px">4.817 pacients · el 42% arriba a la necessitat en 12 mesos.</p>
+    </div>
+    <div class="card first">
+      <h3>Quina arribarà primer?</h3>
+      <div class="stats">
+        <div><span>AUROC: encerta quina arriba primer</span><div class="num">0,79</div></div>
+        <div><span>Combinant els dos models separats</span><div class="num">0,75</div></div>
+        <div><span>VNI primer en 12 mesos: predit / observat</span><div class="num">34% / 35%</div></div>
+      </div>
+      <p class="small muted" style="margin-top:10px">3.883 pacients · la VNI arriba primer el doble de vegades que la sonda
+        (35% contra 17% en 12 mesos). Mirant només l'FVC d'avui s'encerta menys (0,74). Aquestes mètriques encara no estan
+        corregides per censura.</p>
     </div>
   </div>
   <table style="margin-top:16px">
@@ -330,6 +378,9 @@ h2[id]{scroll-margin-top:16px}
           placebo són en assajos més nous (escala revisada en el 67%) que els del fàrmac en prova (36%). Dins d'un mateix
           assaig gairebé no aporta res, i a la VNI empitjora el model.</td></tr>
         <tr><td>Una regressió</td><td>Un pes per dada: es pot llegir i explicar, com la fórmula de Lizio.</td></tr>
+        <tr><td>Un model conjunt per saber quina arriba primer</td><td>La xerrada (diapositives 9 i 24): la sonda s'ha de posar
+          abans que la respiració sigui massa feble, i «quina arriba primer» és una pregunta de riscos competitius. Els dos
+          models separats no ho poden dir: cadascun ignora que l'altra necessitat pot arribar abans.</td></tr>
       </tbody>
     </table>
   </div>
@@ -357,7 +408,8 @@ h2[id]{scroll-margin-top:16px}
           ho corregeixen. Hem comprovat qui abandona: sobretot quan s'acaba l'assaig, no perquè empitjori. No tractem que
           l'esdeveniment passi entre dues visites.</td><td><span class="chip part">Parcial</span></td></tr>
         <tr><td>Riscos competitius</td><td>Tres resultats cada mes: necessitat, mort o res. 1.444 pacients moren abans de perdre
-          el 10% del pes i compten com a mort, mai com a «sense necessitat».</td><td><span class="chip ok">Provat</span></td></tr>
+          el 10% del pes i compten com a mort, mai com a «sense necessitat». El model conjunt afegeix la competència entre
+          les dues necessitats.</td><td><span class="chip ok">Provat</span></td></tr>
         <tr><td>L'esdeveniment és una decisió</td><td>Prediem la necessitat. Per a la sonda, el senyal de necessitat arriba
           uns 4 mesos abans del procediment en el 60% dels pacients.</td><td><span class="chip ok">Provat</span></td></tr>
         <tr><td>Fuites d'informació</td><td>Separem per pacient, fem servir només dades fins a la visita i el rellotge des dels
@@ -384,12 +436,14 @@ h2[id]{scroll-margin-top:16px}
     <div class="card"><h3>Visites espaiades</h3>
       <p class="small">A la consulta les visites són cada 3–6 mesos: l'esdeveniment es veu tard. El model encara no ho té en compte.</p></div>
     <div class="card"><h3>Avís de sonda i deglució</h3>
-      <p class="small">Moltes sondes es posen per problemes de deglució abans de perdre el 10% del pes. Cal mostrar la
-        deglució (pregunta 3) al costat del risc, o avisar quan empitjori.</p></div>
+      <p class="small">Moltes sondes es posen per problemes de deglució abans de perdre el 10% del pes. El dashboard ja
+        mostra la deglució (pregunta 3) al requadre de la sonda, en ambre quan és 2 o menys i amb el canvi respecte de la
+        visita anterior. Falta decidir si ha de disparar un avís propi.</p></div>
     <div class="card"><h3>Quin arriba primer?</h3>
       <p class="small">La xerrada (diapositives 9 i 24) insisteix que la sonda s'ha de posar abans que la respiració sigui
-        massa feble, i que «la respiració empitjorarà abans?» és una pregunta de riscos competitius. Els nostres dos models
-        són separats: caldria un model conjunt (necessitat de sonda, de VNI i mort) per dir quin arribarà primer.</p></div>
+        massa feble, i que «la respiració empitjorarà abans?» és una pregunta de riscos competitius. Ja hem provat un model
+        conjunt (necessitat de sonda, de VNI i mort): ho encerta amb una AUROC de 0,79, millor que els dos models separats
+        (0,75), i ja surt al dashboard. Falta calcular les mètriques corregides per censura.</p></div>
     <div class="card"><h3>Informe TRIPOD-AI</h3>
       <p class="small">La xerrada (diapositiva 27) recomana reportar els models de predicció amb la guia TRIPOD-AI. Cal
         revisar la documentació amb aquesta llista.</p></div>
@@ -406,8 +460,8 @@ h2[id]{scroll-margin-top:16px}
         <tr><td>2 · Qui falta a les meves dades?</td><td>Pacients ràpids, bulbars i grans, que entren poc als assajos, i els
           que ja tenien l'esdeveniment. Els ordena bé, però els dona 2–5 punts de risc de menys: cal recalibrar a cada hospital.</td></tr>
         <tr><td>3 · Com tracto la censura i els riscos competitius?</td><td>La mort és un resultat a part; un pacient que
-          deixem de veure mai compta com «sense esdeveniment»; les mètriques es corregeixen per censura. Els esdeveniments
-          entre visites encara no es tracten.</td></tr>
+          deixem de veure mai compta com «sense esdeveniment»; les mètriques es corregeixen per censura. Un model conjunt diu
+          quina necessitat arriba primer, sonda o VNI. Els esdeveniments entre visites encara no es tracten.</td></tr>
         <tr><td>4 · Predic una necessitat o una decisió?</td><td>La necessitat (10% de pes perdut, FVC per sota del 50%), i
           l'hem comparada amb les dates reals dels procediments.</td></tr>
         <tr><td>5 · He partit per pacient i sense mirar el futur?</td><td>Sí: validació creuada separant per pacient, grups
