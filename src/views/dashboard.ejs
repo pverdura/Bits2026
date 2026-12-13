@@ -386,7 +386,7 @@ function predictionCard(kind) {
   </div>`;
 }
 
-// Quina necessitat arribarà primer (model conjunt: sonda, VNI i mort). Només mentre no s'ha arribat a cap de les dues.
+// Quina necessitat arribarà primer (model conjunt: sonda, VNI i exitum). Només mentre no s'ha arribat a cap de les dues.
 function firstCard() {
   const v = patients[cur].visits[vi], pr = (v.prediction && v.prediction.first_need) || { status: "pending" };
   const id = "tip" + (++tipId);
@@ -403,7 +403,7 @@ function firstCard() {
       <div class="rows">
         <span>VNI</span><b>${pct(pr.niv_first_12m)}</b>
         <span>Gastrostomia</span><b>${pct(pr.tube_first_12m)}</b>
-        <span>Mort</span><b>${pct(pr.death_first_12m)}</b>
+        <span>Exitum</span><b>${pct(pr.death_first_12m)}</b>
         <span class="muted">Encara res</span><b class="muted">${pct(Math.max(0, 1 - pr.niv_first_12m - pr.tube_first_12m - pr.death_first_12m))}</b>
       </div>`;
   } else if (pr.status === "not_applicable") {
@@ -418,7 +418,7 @@ function firstCard() {
   return `<div class="card first">
     <div class="head"><h3>Quina arribarà primer?</h3>${chip}
       <span class="tip"><button type="button" aria-label="Què es prediu" aria-describedby="${id}">i</button>
-        <span role="tooltip" id="${id}">Model conjunt de necessitat de gastrostomia, necessitat de VNI i mort. Diu quina
+        <span role="tooltip" id="${id}">Model conjunt de necessitat de gastrostomia, necessitat de VNI i exitum. Diu quina
           necessitat apareixerà abans. Només mentre el pacient no ha arribat a cap de les dues.</span></span></div>
     ${body}
   </div>`;
