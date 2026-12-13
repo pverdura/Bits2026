@@ -130,17 +130,15 @@ tbody tr.viewing{background:var(--tint)}
 .frs4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
 @media (max-width:1200px){.frs4{grid-template-columns:1fr 1fr}}
 @media (max-width:600px){.frs4{grid-template-columns:1fr}}
-.dom .dhead{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:10px}
+.dom{display:grid;grid-row:span 4;grid-template-rows:subgrid;row-gap:0}   /* capçalera + 3 preguntes: files compartides entre caixes */
+.dom .dhead{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:4px}
 .dom h3{color:var(--brand);font-size:18px}
 .dom .sub{font-size:12.5px;color:var(--text2)}
-.dom .tot{font-size:28px;line-height:1;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
-.dom .tot small{font-size:14px;font-weight:500;color:var(--text2)}
-.dom ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
-.dom li{display:flex;align-items:center;gap:8px;padding:6px 8px;font-size:14px}
+.dom ul{display:contents}
+.dom li{display:flex;align-items:center;gap:8px;padding:3px 8px;font-size:14px;min-height:46px}   /* totes les files iguals: l'alçada d'una pregunta de dues línies */
 .dom li .n{color:var(--brand);font-weight:700;min-width:22px}
 .dom li .q{flex:1;min-width:0}
 .dom li .s{min-width:26px;text-align:center;font-weight:700;font-variant-numeric:tabular-nums;padding:2px 6px;border-radius:2px}
-.dom li.key{background:var(--warn-bg);box-shadow:inset 0 0 0 1px #e0b25c}
 .charthead{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:8px}
 .charthead select{padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:#fff;font:inherit}
 
@@ -528,7 +526,6 @@ function frsChart(p, v) {
 }
 
 // ALSFRS-R de la visita visualitzada, en els 4 dominis (3 preguntes, 0–12 cadascun).
-// Ressaltades: les preguntes lligades a la gastrostomia i la VNI (3 deglució, 5 tallar amb gastrostomia, 12 VNI).
 const DOMAINS = [
   { title: "Bulbar", items: [[1, "Parla"], [2, "Salivació"], [3, "Deglució", true]] },
   { title: "Motor fi", items: [[4, "Escriptura"], [5, "Tallar el menjar, sense / amb gastrostomia", true, "5a / 5b"], [6, "Vestir-se i higiene"]] },
@@ -538,22 +535,18 @@ const DOMAINS = [
 function frsDomains(v) {
   const level = x => isNum(x) && x < 4 ? `background:var(--level-${x});color:${x <= 1 ? "#fff" : "var(--text)"}` : "background:var(--bg)";
   const cards = DOMAINS.map(d => {
-    const qs = d.items.map(i => i[0]), first = qs[0], last = qs[qs.length - 1];
-    const sum = qs.every(q => isNum(v["q" + q])) ? qs.reduce((a, q) => a + v["q" + q], 0) : null;
     return `<div class="card dom">
-      <div class="dhead"><div><h3>${d.title}</h3><div class="sub">Ítems ${first}–${last} · 0–12</div></div>
-        <div class="tot">${sum === null ? "–" : sum}<small>/12</small></div></div>
+      <div class="dhead"><div><h3>${d.title}</h3></div></div>
       <ul>${d.items.map(([q, name, key, lab]) => {
         const x = v["q" + q], n = q === 5 ? (v.tube ? "5b" : "5a") : q;
-        return `<li class="${key ? "key" : ""}"><span class="n">${lab && !isNum(x) ? lab : n}</span><span class="q">${name}</span>
+        return `<li><span class="n">${lab && !isNum(x) ? lab : n}</span><span class="q">${name}</span>
           <span class="s" style="${level(x)}">${isNum(x) ? x : "–"}</span></li>`;
       }).join("")}</ul>
     </div>`;
   }).join("");
   const tot = total(v);
   return `<div class="frs4">${cards}</div>
-    <p class="small muted" style="margin:8px 0 0">Visita del ${fmtDate(v.date)} · total ${tot === null ? "–" : tot}/48 · cada pregunta de 0 a 4.
-      Ressaltades: les preguntes lligades a la gastrostomia i la VNI.</p>`;
+    <p class="small muted" style="margin:8px 0 0"></p>`;
 }
 
 // ---------- taula de visites ----------
