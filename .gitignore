@@ -3,3 +3,11 @@ package-lock.json
 
 # Dades reals de pacients (PRO-ACT): no han d'anar al repositori
 src/public/data/
+
+# Models: dades i sortides amb pacients reals (PRO-ACT) no han d'anar al repositori
+model/data/
+model/.venv/
+model/replication/results/
+model/reports/app/patients.js
+model/reports/app/check_cases.json
+__pycache__/

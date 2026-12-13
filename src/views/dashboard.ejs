@@ -192,6 +192,7 @@ dialog .check{flex-direction:row;align-items:center;gap:6px;font-size:14px;color
   <nav aria-label="Seccions">
     <a href="/" class="brand">bitsxela</a>
     <a href="/dashboard" aria-current="page">Dashboard</a>
+    <a href="/model">El model</a>
   </nav>
 </header>
 
@@ -450,11 +451,23 @@ function riskChart(v) {
     .map(([kind, k]) => ({ k, pr: v.prediction && v.prediction[kind] }))
     .filter(x => x.pr && x.pr.status === "predict")
     .map(x => ({ name: x.k.title, color: x.k.color, pts: [[0, 0], [3, x.pr.risk_3m], [6, x.pr.risk_6m], [12, x.pr.risk_12m]] }));
-  if (!series.length) return `<p class="muted small" style="margin:0">Sense predicció en aquesta visita.</p>`;
+  // Per què no hi ha corba d'una intervenció: ja la porta, ja hi ha arribat o la visita s'ha afegit a mà.
+  const WHY = {
+    tube_need: { has: "ja porta gastrostomia", reached: "ja ha arribat a la necessitat de gastrostomia", name: "Gastrostomia" },
+    niv_need:  { has: "ja porta VNI", reached: "ja ha arribat a la necessitat de VNI", name: "VNI" },
+  };
+  const st = kind => v.prediction && v.prediction[kind] ? v.prediction[kind].status : "pending";
+  const cap = t => t[0].toUpperCase() + t.slice(1);
+  const done = Object.keys(KINDS).filter(k => ["has", "reached"].includes(st(k))).map(k => WHY[k][st(k)]);
+  const pend = Object.keys(KINDS).filter(k => !["has", "reached", "predict"].includes(st(k))).map(k => WHY[k].name);
+  const why = [done.length ? cap(done.join(" i ")) + ": no es prediu més." : "",
+               pend.length ? pend.join(" i ") + ": predicció no calculada (visita afegida a mà)." : ""].filter(Boolean).join(" ");
+  if (!series.length) return `<div class="msg" style="margin:0">${why}</div>`;
   const W = 1080, H = 300, L = 44, R = 250, T = 14, B = 30;
   const X = m => L + (W - L - R) * m / 12, Y = r => T + (H - T - B) * (1 - r);
   let s = `<div class="small muted" style="display:flex;gap:16px;margin-bottom:6px">${series.map(q =>
       `<span style="display:inline-flex;align-items:center;gap:6px"><span class="swatch" style="background:${q.color}"></span>${q.name}</span>`).join("")}</div>
+    ${why ? `<div class="small muted" style="margin-bottom:6px">${why}</div>` : ""}
     <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Risc acumulat en els propers 12 mesos">`;
   for (const r of [0, .25, .5, .75, 1])
     s += `<line x1="${L}" x2="${W - R}" y1="${Y(r)}" y2="${Y(r)}" stroke="var(--grid)"/>

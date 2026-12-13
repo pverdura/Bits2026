@@ -1,0 +1,8 @@
+# Python 3.13. Versions amb què s'han ajustat els models de model/reports/app/model.js.
+numpy==2.5.5
+pandas==3.1.2
+scikit-learn==1.9.1
+scipy==1.18.1
+lifelines==0.30.0
+# Només per a alsneed/flexible.py (comparació amb boosted trees), no per als models finals:
+# xgboost

@@ -19,3 +19,9 @@ app.get('/dashboard', (req, res) => {
     res.render('dashboard');
     return res;
 });
+
+// El model a alt nivell, per als metges: què prediu, com llegir-lo i la millora respecte d'una regla senzilla
+app.get('/model', (req, res) => {
+    res.render('model');
+    return res;
+});
