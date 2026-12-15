@@ -15,6 +15,9 @@ surten d'aquí.
 | `replication/evidence/slide26_checks.py` | Validació dels models finals: AUROC i C-index a 12 mesos (gastrostomia 0,79 / 0,77; VNI 0,85 / 0,81). |
 | `replication/evidence/which_first.py` | Model conjunt «quina arriba primer» i comparació amb els models separats (AUROC 0,79 contra 0,75). |
 | `replication/evidence/vs_doctor_rule.py` | Comparació amb la regla de la línia recta (4–5 mesos d'error menys). |
+| `replication/evidence/` (la resta) | Una anàlisi per cada decisió del model i cada comprovació de biaix: definició dels esdeveniments (`need_*.py`), finestra del pendent, criteris clínics, censura i abandonaments, edat, medicació, representativitat i validació pseudo-temporal per assajos. |
+| `replication/papers/` | Replicació dels models publicats (Weinreich, Delgado, Ackrivo, Lizio) sobre PRO-ACT i el nostre primer model millorat. |
+| `replication/run.sh` | Ho torna a calcular tot: `./run.sh final`, `evidence`, `papers` o `all`. Els resultats van a `replication/results/` (fora del repositori). |
 
 ## Els models, en resum
 
