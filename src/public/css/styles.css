@@ -1,70 +1,83 @@
-form.form1 {
-  border: 3px solid #f1f1f1;
-}
-
 div.canva {
-    background-color: #E0E0E0;
+    background-color: #fff;
     position: fixed;
-    padding:0;
-    margin:0;
-    top:0;
-    left:0;
+    padding: 0;
+    margin: 0;
+    top: 0;
+    left: 0;
     width: 100%;
     height: 100%;
+    display: flex;
 }
 
-div.menu {
+div.img_container,
+div.buttons {
+    width: 50vw;
+    height: 100%;
     display: flex;
+    flex-direction: column;
     justify-content: center;
     align-items: center;
-    width: 90vw;
-    height: 90vh;
-    padding-left, padding-right: 5vw;
-    padding-top, padding-bottom: 5vh;
-    background-color: #FFFFFF;
 }
 
-div.sidemenu {
-    width: 15vw;
-    height: 100vh;
-    float: left;
-    overflow: auto;
+div.img_container {
+    background-color: #af292e;
+    gap: 9vh;
 }
 
-div.display {
-    width: 84vw;
-    height: 100%;
-    margin: 0px;
-    padding: 0px;
-    padding-left: 1vw;
-    float: right;
-    overflow: auto;
-    background-color: #FFFFFF;
+div.buttons {
+    gap: 10vh;
 }
 
-div.formulari {
-    float: left;
+div.buttons form {
+    margin: 0;
 }
 
-div.calendari {
-    float: right;
+div.logos {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 3vw;
+}
+
+h1.logo {
+    margin: 0;
+    color: #af2926;
+    background-color: #fff;
+    font-family: "Libre Franklin", sans-serif;
+    font-size: clamp(48px, 5vw, 80px);
+    font-weight: 700;
+    line-height: 1;
+    border-radius: 2px;
+    padding: 0.35em 0.9em;
 }
 
 button.menu {
-  background-color: #046DAA;
-  color: white;
-  padding: 14px 20px;
-  border: none;
-  cursor: pointer;
-  width: 200px;
-  margin: 5vw;
-}
-button.sidemenu {
     border: none;
-    background: gray;
-    width: 100%;
+    border-radius: 2px;
+    font-size: clamp(22px, 2vw, 32px);
+    font-weight: 500;
+    color: #fff;
+    font-family: "Libre Franklin", sans-serif;
+    background: #af292e;
+    width: clamp(240px, 20vw, 340px);
+    padding: 0.75em 0;
+    cursor: pointer;
 }
 
-button:hover {
-  opacity: 0.8;
+button.menu:hover {
+    background-color: #4e1017;
+}
+
+img.menu {
+    display: block;
+}
+
+img.menu.idibell {
+    height: clamp(110px, 10.5vw, 170px);
+    margin: -2.5vw 0;
+}
+
+img.menu.bits {
+    height: clamp(44px, 4.2vw, 70px);
 }

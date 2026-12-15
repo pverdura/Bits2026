@@ -2,19 +2,31 @@
 <html>
 	<head>
         <link rel="stylesheet" href="/assets/styles.css">
-		<title> Menu </title>
+		<title> Bitsxela | Menu </title>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700&display=swap">
 	</head>
     <body>
-        <div class="menu">            
-            <form class="form1">
-                <button class="menu" formaction="/doctor" formmethod="get">
-                    Doctor
-                </button>
-                <br>
-                <button class="menu" formaction="/pacient" formmethod="get">
-                    Pacient
-                </button>
-            </form>
+        <div class="canva">
+            <div class="img_container">
+                <h1 class="logo">bitsxela</h1>
+                <div class="logos">
+                    <img src="/img/idibell-logo.svg" class="menu idibell" alt="IDIBELL">
+                    <img src="/img/bits-logo.png" class="menu bits" alt="bitsxlaMarató">
+                </div>
+            </div>
+            <div class="buttons">
+                <form>
+                    <button class="menu" style="margin-bottom: 4vh" formaction="/dashboard" formmethod="get">
+                        Menu
+                    </button>
+                    <br>
+                    <button class="menu" style="margin-top: 4vh" formaction="/model" formmethod="get">
+                        El model
+                    </button>
+                </form>
+            </div>
         </div>
 	</body>
 </html>

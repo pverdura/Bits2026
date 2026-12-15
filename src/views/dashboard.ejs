@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bitsxela | Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700&display=swap">
+<style>
+:root{
+  /* Estil pres de idibell.cat: Libre Franklin, vermell #af292e, granat #4e1017, grisos neutres, cantonades rectes. */
+  --bg:#f4f4f4; --card:#fff; --line:#e2e0e0; --grid:#eeecec;
+  --text:#3a3a3a; --text2:#676868; --brand:#af292e; --brand-dark:#4e1017; --tint:#f8eeee; --ink:#3a3a3a;
+  --level-0:#ad292e; --level-1:#c25f63; --level-2:#d69497; --level-3:#ebcacb;
+  --text-0:#fff; --text-1:#fff; --text-2:#000; --text-3:#000; --text-4:#000;
+  /* --tube:#f47230; --niv:#257de0; */
+  --tube:#FBB13C; --niv:#218380;
+  --ok:#2e7d4f; --ok-bg:#e6f4ec; --warn:#a2650c; --warn-bg:#fdf3e1; --crit:#af292e; --crit-bg:#fbe9e7;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:500 15px/1.45 "Libre Franklin",system-ui,-apple-system,"Segoe UI",sans-serif;
+  display:grid;grid-template-columns:260px 1fr;min-height:100vh}
+h1,h2,h3{margin:0}
+h1{font-size:30px}
+h2{font-size:19px;margin:26px 0 10px}
+h3{font-size:15.5px}
+button,input{font:inherit}
+.muted{color:var(--text2)} .small{font-size:13px}
+
+/* barra lateral */
+aside{background:var(--card);border-right:1px solid var(--line);padding:16px 12px;position:sticky;top:0;height:100vh;overflow:auto}
+#search{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:8px;margin-bottom:10px}
+#list{list-style:none;margin:0;padding:0}
+#list button{display:block;width:100%;text-align:left;border:0;background:none;border-radius:8px;padding:8px 10px;cursor:pointer}
+#list button:hover{background:var(--bg)}
+#list button[aria-current="true"]{background:var(--tint)}
+#list b{display:block}
+#list span{font-size:12.5px;color:var(--text2)}
+
+/* contingut */
+main{padding:22px 28px 60px;max-width:1240px;min-width:0}
+.toolbar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:0 0 16px}
+.btn{border:1px solid var(--line);background:#fff;border-radius:8px;padding:7px 14px;cursor:pointer}
+.btn.primary{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:600}
+.btn:disabled{opacity:.4;cursor:default}
+.nav{display:flex;align-items:center;gap:8px}
+.nav strong{min-width:100px;text-align:center;font-variant-numeric:tabular-nums}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:1fr 1fr} .g3{grid-template-columns:repeat(3,1fr)} .g4{grid-template-columns:1fr 1fr}
+@media (max-width:1000px){.g2,.g3,.g4{grid-template-columns:1fr}}
+@media (max-width:700px){body{grid-template-columns:1fr} aside{position:static;height:auto}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;min-width:0}
+.head{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.swatch{width:12px;height:12px;border-radius:3px}
+.chip{font-size:12.5px;font-weight:700;border-radius:999px;padding:2px 10px}
+.chip.ok{color:var(--ok);background:var(--ok-bg)} .chip.warn{color:var(--warn);background:var(--warn-bg)}
+.chip.crit{color:var(--crit);background:var(--crit-bg)}
+.risks{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0}
+.risk{background:var(--bg);border-radius:10px;padding:10px 12px}
+.risk .v{font-size:28px;font-weight:700;font-variant-numeric:tabular-nums}
+.risk .l{font-size:12.5px;color:var(--text2)}
+.msg{background:var(--bg);border-radius:10px;padding:14px;margin:10px 0}
+svg{display:block;width:100%;height:auto;overflow:visible}
+.tablewrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th{text-align:left;font-weight:600;color:var(--text2);border-bottom:2px solid var(--line);padding:6px;white-space:nowrap}
+td{border-bottom:1px solid var(--grid);padding:6px;font-variant-numeric:tabular-nums;white-space:nowrap}
+tbody tr{cursor:pointer}
+tbody tr:hover{background:var(--bg)}
+tbody tr.viewing{background:var(--tint)}
+
+.top{display:grid;grid-template-columns:1fr 1fr 2fr;gap:16px;align-items:stretch}   /* informació 25% · quina primer 25% · necessitats 50% */
+@media (max-width:1200px){.top{grid-template-columns:1fr 1fr} .top > .grid{grid-column:1/-1}}
+@media (max-width:900px){.top{grid-template-columns:1fr}}
+.first .head{margin-bottom:0}
+.first .lab{font-size:13px;color:var(--text2);margin:2px 0 10px}
+.first .split{display:flex;height:10px;border-radius:5px;overflow:hidden;background:#e9e7e7}
+.first .split i{display:block;height:100%}
+.first .pair{display:flex;justify-content:space-between;gap:10px;margin:14px 0 8px}
+.first .pair > div:last-child{text-align:right}
+.first .pair .v{font-size:38px;line-height:1;font-weight:700;font-variant-numeric:tabular-nums}
+.first .pair .lab{margin:2px 0 0}
+.first .cap{font-size:12.5px;color:var(--text2);margin:14px 0 6px}
+.first .rows{display:grid;grid-template-columns:1fr auto;gap:4px 10px;font-size:13.5px}
+.first .rows b{font-variant-numeric:tabular-nums;text-align:right}
+.first .msg{margin:12px 0 0}
+.person h1{font-size:22px;margin-bottom:10px}
+.person ul{list-style:none;margin:0;padding:0}
+.person li{padding:6px 0;border-top:1px solid var(--line)}
+.person li span{display:block;font-size:12px;color:var(--text2)}
+.person li b{font-weight:600;font-size:14.5px}
+.tip{position:relative;margin-left:auto;flex:none}
+.tip button{width:22px;height:22px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--text2);
+  font:italic 700 13px/1 Georgia,serif;cursor:help;padding:0}
+.tip button:hover,.tip button:focus-visible{border-color:var(--brand);color:var(--brand);outline:none}
+.tip [role=tooltip]{position:absolute;right:0;top:28px;width:270px;background:var(--text);color:#fff;font-size:13px;
+  border-radius:8px;padding:8px 10px;opacity:0;visibility:hidden;transition:opacity .12s;z-index:2}
+.tip:hover [role=tooltip],.tip button:focus + [role=tooltip]{opacity:1;visibility:visible}
+.need .head{margin-bottom:0}
+.need.reached{border:2px solid var(--crit);padding:15px 17px}          /* necessitat assolida: demana atenció */
+.need.has{background:#eef0f3;color:var(--text2)}                       /* ja en porta: en segon pla */
+.need.has .swatch,.need.has .meter i{background:#9aa1ac !important}
+.need.has .meter,.need.has .msg{background:#dfe3e9}
+.need.has .meter b{background:var(--text2)}
+.need .body{display:flex;align-items:center;gap:20px;margin-top:12px;flex-wrap:wrap}
+.need .now{flex:1 1 200px;min-width:0}
+.need .now .v{font-size:38px;line-height:1;font-weight:700;font-variant-numeric:tabular-nums}
+.need .now .lab{font-size:13px;color:var(--text2);margin:2px 0 8px}
+.need .sep{width:1px;align-self:stretch;background:var(--line)}
+.need .future{flex:1.4 1 240px;min-width:0}
+.need .cap{font-size:12.5px;color:var(--text2);margin-bottom:8px}
+.need .rows{display:grid;grid-template-columns:auto 1fr auto;gap:8px 10px;align-items:center;font-size:13.5px}
+.need .rows b{font-variant-numeric:tabular-nums;text-align:right}
+.need .bar{height:8px;border-radius:4px;background:#e9e7e7;position:relative}
+.need .bar i{position:absolute;left:0;top:0;bottom:0;border-radius:4px}
+.need .msg{margin:0}
+.meter{position:relative;height:10px;border-radius:5px;background:#e9e7e7}
+.meter i{position:absolute;left:0;top:0;bottom:0;border-radius:5px}
+.meter b{position:absolute;right:0;top:-4px;bottom:-4px;width:2px;background:var(--text)}
+.scale{display:flex;justify-content:space-between;font-size:12px;color:var(--text2);margin-top:5px}
+.swallow{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.swallow .v{font-size:38px;line-height:1;font-weight:700;font-variant-numeric:tabular-nums}
+.swallow .lab{font-size:13px;color:var(--text2);margin:2px 0 4px}
+.swallow .txt{font-size:13.5px}
+.swallow.warn .v,.swallow.warn .txt{color:var(--warn)}
+.swallow .chg{font-size:13px;font-weight:600;color:var(--warn);margin-left:8px}
+
+/* ALSFRS-R per dominis, a la visita visualitzada */
+.frs4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+@media (max-width:1200px){.frs4{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){.frs4{grid-template-columns:1fr}}
+.dom{display:grid;grid-row:span 4;grid-template-rows:subgrid;row-gap:0}   /* capçalera + 3 preguntes: files compartides entre caixes */
+.dom .dhead{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:4px}
+.dom h3{color:var(--brand);font-size:18px}
+.dom .sub{font-size:12.5px;color:var(--text2)}
+.dom ul{display:contents}
+.dom li{display:flex;align-items:center;gap:8px;padding:3px 8px;font-size:14px;min-height:46px}   /* totes les files iguals: l'alçada d'una pregunta de dues línies */
+.dom li .n{color:var(--brand);font-weight:700;min-width:22px}
+.dom li .q{flex:1;min-width:0}
+.dom li .s{min-width:26px;text-align:center;font-weight:700;font-variant-numeric:tabular-nums;padding:2px 6px;border-radius:2px}
+.charthead{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:8px}
+.charthead select{padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:#fff;font:inherit}
+
+/* ---- estil IDIBELL ---- */
+body{border-top:4px solid var(--brand-dark)}
+h1,h2{font-weight:400}
+h2{font-size:24px;color:var(--brand);margin:32px 0 12px}
+h3{font-weight:600;color:var(--text)}
+.person h1{color:var(--brand);font-size:26px}
+.card,.btn,.msg,.risk,dialog,.charthead select,.tip [role=tooltip],dialog input[type=number],dialog input[type=date]{border-radius:2px}
+.card{border-color:transparent;box-shadow:0 1px 0 var(--line)}
+.btn.primary{font-weight:500}
+.btn.primary:hover{background:var(--brand-dark);border-color:var(--brand-dark)}
+.btn:not(.primary):not(:disabled):hover{border-color:var(--brand);color:var(--brand)}
+aside{height:calc(100vh - 4px)}
+#search{border:0;border-bottom:1px solid #9b9b9b;border-radius:0;background:none;padding:8px 2px}
+#search:focus{outline:none;border-bottom-color:var(--brand)}
+#list button{border-radius:0;border-left:3px solid transparent;color:#030303}
+#list button b{font-weight:500}
+#list button[aria-current="true"]{border-left-color:var(--brand);color:var(--brand)}
+th{font-weight:500}
+.tip [role=tooltip]{background:var(--brand-dark)}
+.need.reached{border:2px solid var(--brand)}
+.need.has{background:#ebe9e9}
+.need.has .meter,.need.has .msg{background:#dcdada}
+select:focus-visible,.btn:focus-visible,#list button:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+
+/* pestanyes (mateixa barra que /informacio) */
+body{grid-template-rows:auto 1fr}
+header{grid-column:1/-1;background:var(--card);box-shadow:0 1px 0 var(--line);position:relative;z-index:1}
+header nav{margin:0;padding:0 28px;display:flex;gap:4px}
+header a{display:block;padding:14px 16px;line-height:20px;font-size:15px;font-weight:500;color:var(--text);text-decoration:none;border-bottom:3px solid transparent}
+header a:hover{color:var(--brand)}
+header a[aria-current="page"]{color:var(--brand);border-bottom-color:var(--brand)}
+header a.brand{font-weight:600;font-size:19px;line-height:26px;color:var(--brand);letter-spacing:-.02em;padding:11px 16px 11px 0;margin-right:12px}
+header a:focus-visible{outline:2px solid var(--brand);outline-offset:-2px}
+
+/* nova visita */
+dialog{border:1px solid var(--line);border-radius:14px;padding:18px 20px;width:min(560px,92vw)}
+dialog::backdrop{background:rgba(20,30,50,.3)}
+dialog form{display:grid;grid-template-columns:repeat(6,1fr);gap:8px 10px}
+dialog label{display:flex;flex-direction:column;font-size:12.5px;color:var(--text2);gap:3px}
+dialog input[type=number],dialog input[type=date]{padding:5px 7px;border:1px solid var(--line);border-radius:7px;width:100%}
+dialog .w3{grid-column:span 3} dialog .full{grid-column:1/-1}
+dialog .check{flex-direction:row;align-items:center;gap:6px;font-size:14px;color:var(--text)}
+</style>
+</head>
+<body>
+
+<header>
+  <nav aria-label="Seccions">
+    <a href="/" class="brand">bitsxela</a>
+    <a href="/dashboard" aria-current="page">Dashboard</a>
+    <a href="/model">El model</a>
+  </nav>
+</header>
+
+<aside>
+  <input id="search" type="search" placeholder="Cerca" aria-label="Cerca pacient">
+  <ul id="list"></ul>
+</aside>
+
+<main id="main"><p class="muted">Carregant pacients…</p></main>
+
+<dialog id="visit-dialog">
+  <form method="dialog" id="visit-form">
+    <h3 class="full">Nova visita</h3>
+    <label class="w3">Data <input name="date" type="date" required></label>
+    <span class="w3"></span>
+    <div class="full small muted">ALSFRS-R (0–4 per pregunta)</div>
+    <span id="q-inputs" style="display:contents"></span>
+    <label class="w3">Pes (kg) <input name="weight" type="number" min="20" max="250" step="0.1"></label>
+    <label class="w3">FVC (% de l'esperat) <input name="fvc" type="number" min="0" max="200" step="0.1"></label>
+    <label class="w3 check"><input name="tube" type="checkbox"> Porta sonda</label>
+    <label class="w3 check"><input name="niv" type="checkbox"> Porta VNI</label>
+    <div class="full" style="display:flex;gap:8px;justify-content:flex-end">
+      <button class="btn" value="cancel" formnovalidate>Cancel·lar</button>
+      <button class="btn primary" value="ok">Afegir</button>
+    </div>
+  </form>
+</dialog>
+
+<script>
+"use strict";
+const DATA_URL = "data/patients.json";
+const QS = [1,2,3,4,5,6,7,8,9,10,11,12];
+const WEIGHT_CUT = 10, FVC_CUT = 50;           // llindars de necessitat (com als models finals)
+const KINDS = {
+  tube_need: { title: "Necessitat de gastrostomia", color: "var(--tube)",
+               event: "Esdeveniment: pes un 10% o més per sota del primer pes registrat.", has: "Ja porta sonda." },
+  niv_need:  { title: "Necessitat de VNI", color: "var(--niv)",
+               event: "Esdeveniment: prova pulmonar (FVC) per sota del 50% de l'esperat.", has: "Ja porta VNI." },
+};
+
+let patients = [], cur = 0, vi = 0;            // pacient i visita que estem visualitzant
+
+const $ = s => document.querySelector(s);
+const isNum = v => typeof v === "number" && isFinite(v);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const fmtDate = d => new Date(d + "T00:00:00").toLocaleDateString("ca-ES", { day: "numeric", month: "short", year: "numeric" });
+const num = (v, d = 1) => v.toLocaleString("ca-ES", { minimumFractionDigits: d, maximumFractionDigits: d });
+const pct = r => Math.round(100 * r) + "%";
+const total = v => QS.every(i => isNum(v["q" + i])) ? QS.reduce((a, i) => a + v["q" + i], 0) : null;
+const days = (a, b) => (new Date(b) - new Date(a)) / 86400000;
+
+fetch(DATA_URL).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(data => {
+  patients = data.patients.map((p, i) => ({
+    ...p, name: "Pacient " + (i + 1),
+    visits: [...p.visits].sort((a, b) => a.date < b.date ? -1 : 1),
+  }));
+  select(0);
+}).catch(e => {
+  $("#main").innerHTML = `<p>No s'ha pogut llegir <code>${DATA_URL}</code> (${esc(e.message)}). Obre la pàgina des del servidor (<code>node src/server.js</code>), no com a fitxer.</p>`;
+});
+
+function select(i) { cur = i; vi = patients[i].visits.length - 1; renderList(); render(); }
+
+// ---------- barra lateral ----------
+function renderList() {
+  const q = $("#search").value.trim().toLowerCase();
+  $("#list").innerHTML = patients.map((p, i) => ({ p, i }))
+    .filter(({ p }) => !q || p.name.toLowerCase().includes(q))
+    .map(({ p, i }) => `<li><button data-i="${i}" aria-current="${i === cur}"><b>${esc(p.name)}</b></button></li>`)
+    .join("") || `<li class="muted small" style="padding:8px 10px">Cap pacient trobat.</li>`;
+}
+$("#search").addEventListener("input", renderList);
+$("#list").addEventListener("click", e => { const b = e.target.closest("button"); if (b) select(+b.dataset.i); });
+
+// ---------- contingut ----------
+function render() {
+  const p = patients[cur], v = p.visits[vi], b = p.baseline || {};
+  const CA = { spinal: "Espinal", bulbar: "Bulbar", female: "Dona", male: "Home" };
+  const ca = x => CA[String(x).toLowerCase()] || x;
+  const onset = b.onset && b.onset.slice(5, 7) + "/" + b.onset.slice(0, 4);   // "2023-11" -> "11/2023"
+  const info = [
+    ["Primers símptomes", onset],
+    ["Inici", b.site_of_onset && ca(b.site_of_onset)],
+    ["Sexe", b.sex && ca(b.sex)],
+    ["Edat a la 1a visita", isNum(b.age_at_first_visit) && b.age_at_first_visit + " anys"],
+    ["Alçada", isNum(b.height_cm) && num(b.height_cm, b.height_cm % 1 ? 1 : 0) + " cm"],
+  ].filter(([, val]) => val).map(([lab, val]) => `<li><span>${lab}</span><b>${esc(val)}</b></li>`).join("");
+
+  $("#main").innerHTML = `
+    <div class="toolbar">
+      <button class="btn primary" id="new-visit">Nova visita +</button>
+      <div class="nav">
+        <button class="btn" id="prev" ${vi === 0 ? "disabled" : ""} aria-label="Visita anterior">&lt;</button>
+        <strong>${v.date.slice(8, 10)}/${v.date.slice(5, 7)}/${v.date.slice(0, 4)}</strong>
+        <button class="btn" id="next" ${vi === p.visits.length - 1 ? "disabled" : ""} aria-label="Visita següent">&gt;</button>
+        <span class="muted small">visita ${vi + 1} de ${p.visits.length}</span>
+      </div>
+    </div>
+    <div class="top">
+      <div class="card person"><h1>${esc(p.name)}</h1><ul>${info || "<li class=\"muted small\">Sense dades.</li>"}</ul></div>
+      ${firstCard()}
+      <div class="grid">${predictionCard("tube_need")}${predictionCard("niv_need")}</div>
+    </div>
+    <h2>ALSFRS-R</h2>
+    ${frsDomains(v)}
+    <h2>Risc en els propers 12 mesos</h2>
+    <div class="card">${riskChart(v)}</div>
+    <h2>Evolució entre visites</h2>
+    <div class="grid g2">
+      <div class="card"><h3>Pes (% del primer pes)</h3>${weightChart(p, v)}</div>
+      <div class="card"><h3>Prova pulmonar (FVC, % de l'esperat)</h3>${fvcChart(p, v)}</div>
+    </div>
+    <h2>Visites</h2>
+    <div class="card" style="margin-bottom:16px">${frsChart(p, v)}</div>
+    <div class="card tablewrap">${visitsTable(p)}</div>`;
+
+  $("#prev").onclick = () => { vi--; render(); };
+  $("#next").onclick = () => { vi++; render(); };
+  $("#new-visit").onclick = openVisitDialog;
+  $("#frs-view").onchange = e => { frsView = e.target.value; render(); };
+  $("#main tbody").onclick = e => { const tr = e.target.closest("tr"); if (tr) { vi = +tr.dataset.i; render(); } };
+}
+
+// Últim valor conegut d'un camp fins a la visita que estem visualitzant.
+function lastKnown(p, field) {
+  for (let i = vi; i >= 0; i--) if (isNum(p.visits[i][field])) return p.visits[i][field];
+  return null;
+}
+const firstWeight = p => { const v = p.visits.find(v => isNum(v.weight)); return v ? v.weight : null; };
+
+// Deglució (pregunta 3 de l'ALSFRS-R): moltes sondes es posen per problemes de deglució abans de perdre el 10% del pes.
+const Q3_TEXT = ["Només alimentació per sonda o parenteral", "Necessita alimentació de suport per sonda",
+                 "Cal canviar la textura de la dieta", "Primers problemes: s'ennuega de vegades", "Menja amb normalitat"];
+function swallowRow(p) {
+  let i = vi; while (i >= 0 && !isNum(p.visits[i].q3)) i--;
+  if (i < 0) return `<div class="swallow"><div class="v">–</div><div class="lab">deglució, ALSFRS-R (3)</div><div class="txt muted">Sense dada</div></div>`;
+  const q3 = p.visits[i].q3;
+  let j = i - 1; while (j >= 0 && !isNum(p.visits[j].q3)) j--;
+  const chg = j >= 0 && p.visits[j].q3 > q3 ? `<span class="chg">↓ abans ${p.visits[j].q3}</span>` : "";
+  return `<div class="swallow ${q3 <= 2 ? "warn" : ""}"><div class="v">${q3}/4${chg}</div>
+    <div class="lab">deglució, ALSFRS-R (3)</div><div class="txt">${Q3_TEXT[q3]}</div></div>`;
+}
+
+let tipId = 0;
+function predictionCard(kind) {
+  const p = patients[cur], v = p.visits[vi], k = KINDS[kind];
+  const pr = (v.prediction && v.prediction[kind]) || { status: "pending" };
+
+  // Dada actual i camí fet cap al llindar (0–1): la barra s'omple a mesura que el pacient s'hi acosta.
+  let value = "–", label, done = 0, from, cut;
+  if (kind === "tube_need") {
+    const w0 = firstWeight(p), w = lastKnown(p, "weight");
+    label = "pes perdut fins ara"; from = "0%"; cut = WEIGHT_CUT;
+    if (w0 && w) { const lost = 100 * (1 - w / w0); value = num(lost) + "%"; done = lost / WEIGHT_CUT; }
+    else label = "sense pes registrat";
+  } else {
+    const f = lastKnown(p, "fvc");
+    label = "prova pulmonar (FVC)"; from = "100%"; cut = FVC_CUT;
+    if (f !== null) { value = Math.round(f) + "%"; done = (100 - f) / (100 - FVC_CUT); }
+    else label = "sense prova pulmonar registrada";
+  }
+  done = Math.max(0, Math.min(1, done));
+
+  let chip = "", right;
+  if (pr.status === "predict") {
+    right = `<div class="cap">Risc d'arribar a la necessitat</div>
+      <div class="rows">${[["risk_3m", 3], ["risk_6m", 6], ["risk_12m", 12]].map(([f, m]) =>
+        `<span class="muted">${m} mesos</span><span class="bar"><i style="width:${100 * pr[f]}%;background:${k.color}"></i></span><b>${pct(pr[f])}</b>`).join("")}</div>`;
+  } else if (pr.status === "reached") {
+    right = `<div class="msg">Ja s'ha arribat al llindar de necessitat: no es prediu més.</div>`;
+  } else if (pr.status === "has") {
+    right = `<div class="msg">${k.has} No es prediu més.</div>`;
+  } else {
+    chip = `<span class="chip warn">Sense predicció</span>`;
+    right = `<div class="msg">Visita afegida a mà: la predicció encara no està calculada (model no connectat).</div>`;
+  }
+  const id = "tip" + (++tipId);
+  return `<div class="card need ${pr.status === "has" ? "has" : pr.status === "reached" ? "reached" : ""}">
+    <div class="head"><span class="swatch" style="background:${k.color}"></span><h3>${k.title}</h3>${chip}
+      <span class="tip"><button type="button" aria-label="Què es prediu" aria-describedby="${id}">i</button>
+        <span role="tooltip" id="${id}">${k.event}</span></span></div>
+    <div class="body">
+      <div class="future">${right}</div>
+      <div class="sep"></div>
+      <div class="now">
+        <div class="v">${value}</div><div class="lab">${label}</div>
+        <div class="meter" role="img" aria-label="${label}: ${value}; llindar ${cut}%"><i style="width:${100 * done}%;background:${k.color}"></i><b></b></div>
+        <div class="scale"><span>${from}</span><span>llindar ${cut}%</span></div>
+        <!-- ${kind === "tube_need" ? swallowRow(p) : ""} -->
+      </div>
+    </div>
+  </div>`;
+}
+
+// Quina necessitat arribarà primer (model conjunt: sonda, VNI i exitum). Només mentre no s'ha arribat a cap de les dues.
+function firstCard() {
+  const v = patients[cur].visits[vi], pr = (v.prediction && v.prediction.first_need) || { status: "pending" };
+  const id = "tip" + (++tipId);
+  let chip = "", body;
+  if (pr.status === "predict") {
+    const niv = pr.niv_before_tube, tube = 1 - niv;
+    body = `<div class="pair">
+        <div><div class="v">${pct(niv)}</div><div class="lab">VNI</div></div>
+        <div><div class="v">${pct(tube)}</div><div class="lab">Gastrostomia</div></div>
+      </div>
+      <div class="split" role="img" aria-label="VNI primer ${pct(niv)}, gastrostomia primer ${pct(tube)}">
+        <i style="width:${100 * niv}%;background:var(--niv)"></i><i style="width:${100 * tube}%;background:var(--tube)"></i></div>
+      <div class="cap">Què passa primer en 12 mesos</div>
+      <div class="rows">
+        <span>VNI</span><b>${pct(pr.niv_first_12m)}</b>
+        <span>Gastrostomia</span><b>${pct(pr.tube_first_12m)}</b>
+        <span>Exitum</span><b>${pct(pr.death_first_12m)}</b>
+        <span class="muted">Encara res</span><b class="muted">${pct(Math.max(0, 1 - pr.niv_first_12m - pr.tube_first_12m - pr.death_first_12m))}</b>
+      </div>`;
+  } else if (pr.status === "not_applicable") {
+    const done = k => ["has", "reached"].includes(v.prediction[k].status);
+    const t = done("tube_need"), n = done("niv_need");
+    const what = t && n ? "totes dues necessitats" : n ? "la necessitat de VNI" : "la necessitat de gastrostomia";
+    body = `<div class="msg">Ja s'ha arribat a ${what} (o ja hi ha el tractament): ja no es compara quina arriba primer.</div>`;
+  } else {
+    chip = `<span class="chip warn">Sense predicció</span>`;
+    body = `<div class="msg">Visita afegida a mà: la predicció encara no està calculada (model no connectat).</div>`;
+  }
+  return `<div class="card first">
+    <div class="head"><h3>Quina arribarà primer?</h3>${chip}
+      <span class="tip"><button type="button" aria-label="Què es prediu" aria-describedby="${id}">i</button>
+        <span role="tooltip" id="${id}">Model conjunt de necessitat de gastrostomia, necessitat de VNI i exitum. Diu quina
+          necessitat apareixerà abans. Només mentre el pacient no ha arribat a cap de les dues.</span></span></div>
+    ${body}
+  </div>`;
+}
+
+// ---------- gràfics ----------
+function weightChart(p, v) {
+  const w0 = firstWeight(p);
+  const pts = p.visits.filter(x => isNum(x.weight)).map(x => ({ date: x.date, y: 100 * x.weight / w0, label: num(x.weight) + " kg" }));
+  const ys = pts.map(q => q.y);
+  return lineChart(p, v, pts, {
+    ymin: Math.min(85, Math.floor(Math.min(...ys, 85) / 5) * 5), ymax: Math.max(100, Math.ceil(Math.max(...ys, 100) / 5) * 5),
+    step: 5, unit: "%", threshold: 100 - WEIGHT_CUT, thLabel: "Necessitat: −10%", color: "var(--tube)",
+  });
+}
+function fvcChart(p, v) {
+  const pts = p.visits.filter(x => isNum(x.fvc)).map(x => ({ date: x.date, y: x.fvc }));
+  const ys = pts.map(q => q.y);
+  return lineChart(p, v, pts, {
+    ymin: Math.min(40, Math.floor(Math.min(...ys, 40) / 20) * 20), ymax: Math.max(100, Math.ceil(Math.max(...ys, 100) / 20) * 20),
+    step: 20, unit: "%", threshold: FVC_CUT, thLabel: "Necessitat: 50%", color: "var(--niv)",
+  });
+}
+
+// Risc acumulat d'arribar a la necessitat des de la visita visualitzada. El JSON dóna el risc als 3, 6 i 12 mesos:
+// els punts són aquests valors i la línia els uneix (entremig no hi ha dada).
+function riskChart(v) {
+  const series = Object.entries(KINDS)
+    .map(([kind, k]) => ({ k, pr: v.prediction && v.prediction[kind] }))
+    .filter(x => x.pr && x.pr.status === "predict")
+    .map(x => ({ name: x.k.title, color: x.k.color, pts: [[0, 0], [3, x.pr.risk_3m], [6, x.pr.risk_6m], [12, x.pr.risk_12m]] }));
+  // Per què no hi ha corba d'una intervenció: ja la porta, ja hi ha arribat o la visita s'ha afegit a mà.
+  const WHY = {
+    tube_need: { has: "ja porta gastrostomia", reached: "ja ha arribat a la necessitat de gastrostomia", name: "Gastrostomia" },
+    niv_need:  { has: "ja porta VNI", reached: "ja ha arribat a la necessitat de VNI", name: "VNI" },
+  };
+  const st = kind => v.prediction && v.prediction[kind] ? v.prediction[kind].status : "pending";
+  const cap = t => t[0].toUpperCase() + t.slice(1);
+  const done = Object.keys(KINDS).filter(k => ["has", "reached"].includes(st(k))).map(k => WHY[k][st(k)]);
+  const pend = Object.keys(KINDS).filter(k => !["has", "reached", "predict"].includes(st(k))).map(k => WHY[k].name);
+  const why = [done.length ? cap(done.join(" i ")) + ": no es prediu més." : "",
+               pend.length ? pend.join(" i ") + ": predicció no calculada (visita afegida a mà)." : ""].filter(Boolean).join(" ");
+  if (!series.length) return `<div class="msg" style="margin:0">${why}</div>`;
+  const W = 1080, H = 300, L = 44, R = 250, T = 14, B = 30;
+  const X = m => L + (W - L - R) * m / 12, Y = r => T + (H - T - B) * (1 - r);
+  let s = `<div class="small muted" style="display:flex;gap:16px;margin-bottom:6px">${series.map(q =>
+      `<span style="display:inline-flex;align-items:center;gap:6px"><span class="swatch" style="background:${q.color}"></span>${q.name}</span>`).join("")}</div>
+    ${why ? `<div class="small muted" style="margin-bottom:6px">${why}</div>` : ""}
+    <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Risc acumulat en els propers 12 mesos">`;
+  for (const r of [0, .25, .5, .75, 1])
+    s += `<line x1="${L}" x2="${W - R}" y1="${Y(r)}" y2="${Y(r)}" stroke="var(--grid)"/>
+          <text x="${L - 8}" y="${Y(r) + 4}" text-anchor="end" font-size="12" fill="var(--text2)">${100 * r}%</text>`;
+  for (const m of [0, 3, 6, 9, 12])
+    s += `<text x="${X(m)}" y="${H - 8}" text-anchor="middle" font-size="12" fill="var(--text2)">${m ? m + " m" : "Present"}</text>`;
+  // etiquetes al final de cada línia, separades si queden massa juntes
+  const ends = series.map(q => ({ q, y: Y(q.pts[3][1]) })).sort((a, b) => a.y - b.y);
+  for (let i = 1; i < ends.length; i++) if (ends[i].y - ends[i - 1].y < 18) ends[i].y = ends[i - 1].y + 18;
+  for (const q of series) {
+    s += `<polyline fill="none" stroke="${q.color}" stroke-width="2" stroke-linejoin="round" points="${q.pts.map(([m, r]) => X(m) + "," + Y(r)).join(" ")}"/>`;
+    for (const [m, r] of q.pts.slice(1))
+      s += `<circle cx="${X(m)}" cy="${Y(r)}" r="4.5" fill="${q.color}" stroke="#fff" stroke-width="2"><title>${q.name} · als ${m} mesos: ${pct(r)}</title></circle>`;
+  }
+  for (const e of ends)
+    s += `<text x="${X(12) + 12}" y="${e.y + 4}" font-size="13" fill="var(--text)">${e.q.name} <tspan font-weight="700">${pct(e.q.pts[3][1])}</tspan></text>`;
+  return s + `</svg>`;
+}
+
+// Gràfic de línia en SVG. Eix x = mesos des de la primera visita; la línia vertical marca la visita visualitzada.
+function lineChart(p, viewed, pts, o) {
+  if (!pts.length) return `<p class="muted small">Sense dades.</p>`;
+  const W = o.W || 360, H = o.H || 220, L = 40, R = 14, T = 14, B = 28;
+  const t0 = p.visits[0].date, span = Math.max(days(t0, p.visits[p.visits.length - 1].date), 30);
+  const X = d => L + (W - L - R) * days(t0, d) / span;
+  const Y = y => T + (H - T - B) * (o.ymax - y) / (o.ymax - o.ymin);
+  let s = `<svg viewBox="0 0 ${W} ${H}" role="img">`;
+  for (let y = o.ymin; y <= o.ymax; y += o.step)
+    s += `<line x1="${L}" x2="${W - R}" y1="${Y(y)}" y2="${Y(y)}" stroke="var(--grid)"/>
+          <text x="${L - 6}" y="${Y(y) + 4}" text-anchor="end" font-size="11" fill="var(--text2)">${y}${o.unit}</text>`;
+  const months = span / 30.44, mStep = [1, 2, 3, 6, 12, 24].find(m => months / m <= 6) || 24;
+  for (let m = 0; m <= months + 0.01; m += mStep) {
+    const x = L + (W - L - R) * m * 30.44 / span;
+    s += `<text x="${x}" y="${H - 8}" text-anchor="middle" font-size="11" fill="var(--text2)">${m} m</text>`;
+  }
+  if (o.threshold !== undefined)
+    s += `<line x1="${L}" x2="${W - R}" y1="${Y(o.threshold)}" y2="${Y(o.threshold)}" stroke="#555" stroke-dasharray="5 4"/>
+          <text x="${W - R - 14}" y="${Y(o.threshold) - 6}" text-anchor="end" font-size="11" fill="#555">${o.thLabel}</text>`;
+  s += `<line x1="${X(viewed.date)}" x2="${X(viewed.date)}" y1="${T}" y2="${H - B}" stroke="var(--brand)" stroke-opacity=".45" stroke-width="2"/>`;
+  s += `<polyline fill="none" stroke="${o.color || "var(--ink)"}" stroke-width="2" points="${pts.map(q => X(q.date) + "," + Y(q.y)).join(" ")}"/>`;
+  for (const q of pts) {
+    const on = q.date === viewed.date;
+    s += `<circle cx="${X(q.date)}" cy="${Y(q.y)}" r="${on ? 5 : 3}" fill="${o.color || (on ? "var(--brand)" : "var(--ink)")}" stroke="#fff" stroke-width="${on ? 2 : 1}">
+            <title>${fmtDate(q.date)}: ${q.label || num(q.y, o.unit ? 1 : 0) + o.unit}</title></circle>`;
+  }
+  return s + `</svg>`;
+}
+
+// ---------- ALSFRS-R: total o un dels 4 dominis, al mateix lloc ----------
+// El desplegable tria quina puntuació es dibuixa: el total (12 preguntes, 0–48) o un domini (3 preguntes, 0–12).
+const FRS_VIEWS = {
+  total:  { title: "ALSFRS-R total (0–48)", option: "Total", sub: "Q1–Q12", qs: QS, max: 48, step: 12 },
+  bulbar: { title: "Bulbar (0–12)", option: "Bulbar", sub: "Q1–Q3: parla, salivació, deglució", qs: [1, 2, 3], max: 12, step: 3 },
+  fine:   { title: "Motricitat fina (0–12)", option: "Motricitat fina", sub: "Q4–Q6: escriptura, tallar aliments, vestir-se", qs: [4, 5, 6], max: 12, step: 3 },
+  gross:  { title: "Motricitat gruixuda (0–12)", option: "Motricitat gruixuda", sub: "Q7–Q9: girar-se al llit, caminar, escales", qs: [7, 8, 9], max: 12, step: 3 },
+  resp:   { title: "Respiració (0–12)", option: "Respiració", sub: "Q10–Q12: dispnea, ortopnea, insuf. respiratòria", qs: [10, 11, 12], max: 12, step: 3 },
+};
+let frsView = "total";
+function frsChart(p, v) {
+  const f = FRS_VIEWS[frsView];
+  const pts = p.visits.filter(x => f.qs.every(q => isNum(x["q" + q])))
+    .map(x => ({ date: x.date, y: f.qs.reduce((a, q) => a + x["q" + q], 0) }));
+  return `<div class="charthead">
+      <div><h3>${f.title}</h3><div class="small muted">${f.sub}</div></div>
+      <select id="frs-view" aria-label="Puntuació que es mostra">${Object.entries(FRS_VIEWS).map(([k, o]) =>
+        `<option value="${k}" ${k === frsView ? "selected" : ""}>${o.option}</option>`).join("")}</select>
+    </div>
+    ${lineChart(p, v, pts, { ymin: 0, ymax: f.max, step: f.step, unit: "", W: 1080, H: 260 })}`;
+}
+
+// ALSFRS-R de la visita visualitzada, en els 4 dominis (3 preguntes, 0–12 cadascun).
+const DOMAINS = [
+  { title: "Bulbar", items: [[1, "Parla"], [2, "Salivació"], [3, "Deglució", true]] },
+  { title: "Motor fi", items: [[4, "Escriptura"], [5, "Tallar el menjar, sense / amb gastrostomia", true, "5a / 5b"], [6, "Vestir-se i higiene"]] },
+  { title: "Motor gros", items: [[7, "Girar-se al llit"], [8, "Caminar"], [9, "Pujar escales"]] },
+  { title: "Respiratori", items: [[10, "Dispnea"], [11, "Ortopnea"], [12, "Insuficiència respiratòria", true]] },
+];
+function frsDomains(v) {
+  const level = x => isNum(x) && x < 4 ? `background:var(--level-${x});color:${x <= 1 ? "#fff" : "var(--text)"}` : "background:var(--bg)";
+  const cards = DOMAINS.map(d => {
+    return `<div class="card dom">
+      <div class="dhead"><div><h3>${d.title}</h3></div></div>
+      <ul>${d.items.map(([q, name, key, lab]) => {
+        const x = v["q" + q], n = q === 5 ? (v.tube ? "5b" : "5a") : q;
+        return `<li><span class="n">${lab && !isNum(x) ? lab : n}</span><span class="q">${name}</span>
+          <span class="s" style="${level(x)}">${isNum(x) ? x : "–"}</span></li>`;
+      }).join("")}</ul>
+    </div>`;
+  }).join("");
+  const tot = total(v);
+  return `<div class="frs4">${cards}</div>
+    <p class="small muted" style="margin:8px 0 0"></p>`;
+}
+
+// ---------- taula de visites ----------
+function visitsTable(p) {
+  const cell = v => isNum(v) ? v : "–";
+  const rows = p.visits.map((v, i) => `<tr data-i="${i}" class="${i === vi ? "viewing" : ""}">
+      <td>${fmtDate(v.date)}</td>
+      ${QS.map(q => `<td style="background:var(--level-${cell(v['q'+q])});color:var(--text-${cell(v['q'+q])});border-left:1px solid #fff;text-align:center;width:20pt">${cell(v["q" + q])}</td>`).join("")}
+      <td><b>${cell(total(v))}</b></td>
+      <td>${isNum(v.weight) ? num(v.weight) + " kg" : "–"}</td>
+      <td>${isNum(v.fvc) ? Math.round(v.fvc) + "%" : "–"}</td>
+      <td>${v.tube ? "Sí" : ""}</td><td>${v.niv ? "Sí" : ""}</td>
+    </tr>`).reverse().join("");
+  return `<table>
+    <thead><tr><th>Data</th>${QS.map(q => `<th>Q${q}</th>`).join("")}<th>Total</th><th>Pes</th><th>FVC</th><th>Sonda</th><th>VNI</th></tr></thead>
+    <tbody>${rows}</tbody></table>`;
+}
+
+// ---------- nova visita (només en memòria: es perd en recarregar) ----------
+$("#q-inputs").innerHTML = QS.map(q => `<label>Q${q} <input name="q${q}" type="number" min="0" max="4" step="1" required></label>`).join("");
+
+function openVisitDialog() {
+  const p = patients[cur], f = $("#visit-form"), last = p.visits[p.visits.length - 1].date;
+  f.reset();
+  const min = new Date(new Date(last).getTime() + 86400000).toISOString().slice(0, 10);
+  const today = new Date().toISOString().slice(0, 10);
+  f.date.min = min;
+  f.date.value = today > min ? today : min;
+  $("#visit-dialog").returnValue = "";          // si es tanca amb Esc no s'ha d'afegir res
+  $("#visit-dialog").showModal();
+}
+
+$("#visit-dialog").addEventListener("close", () => {
+  if ($("#visit-dialog").returnValue !== "ok") return;
+  const p = patients[cur], f = $("#visit-form");
+  const v = { date: f.date.value, tube: f.tube.checked, niv: f.niv.checked,
+              weight: f.weight.value === "" ? null : +f.weight.value, fvc: f.fvc.value === "" ? null : +f.fvc.value };
+  for (const q of QS) v["q" + q] = +f["q" + q].value;
+  p.visits.push(v);
+  // Estat segons les regles dels models; el risc necessita el model, que aquí no hi és.
+  const all = p.visits, w0 = firstWeight(p);
+  const tube = all.some(x => x.tube) ? "has"
+    : w0 && all.some(x => isNum(x.weight) && 100 * (1 - x.weight / w0) >= WEIGHT_CUT) ? "reached" : "pending";
+  const niv = all.some(x => x.niv || (isNum(x.q12) && x.q12 <= 3)) ? "has"
+    : all.some(x => isNum(x.fvc) && x.fvc < FVC_CUT) ? "reached" : "pending";
+  v.prediction = { tube_need: { status: tube }, niv_need: { status: niv },
+                   first_need: { status: tube === "pending" && niv === "pending" ? "pending" : "not_applicable" } };
+  vi = all.length - 1;
+  render();
+});
+</script>
+</body>
+</html>

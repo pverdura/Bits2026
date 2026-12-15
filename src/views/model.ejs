@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bitsxela | El model</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700&display=swap">
+<style>
+:root{
+  /* Mateix estil que el dashboard (idibell.cat): Libre Franklin, vermell #af292e, grisos neutres, cantonades rectes. */
+  --bg:#f4f4f4; --card:#fff; --line:#e2e0e0; --grid:#eeecec;
+  --text:#3a3a3a; --text2:#676868; --brand:#af292e; --brand-dark:#4e1017; --tint:#f8eeee;
+  --tube:#FBB13C; --niv:#218380; --rule:#c9c6c6;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:500 15px/1.5 "Libre Franklin",system-ui,-apple-system,"Segoe UI",sans-serif;
+  border-top:4px solid var(--brand-dark)}
+h1,h2,h3,p{margin:0}
+h1{font-size:30px;font-weight:400;color:var(--brand)}
+h2{font-size:24px;font-weight:400;color:var(--brand);margin:36px 0 12px}
+h3{font-size:16px;font-weight:600}
+p+p{margin-top:8px}
+main p,main li,.note{text-align:justify;hyphens:auto}   /* text justificat, com a la resta de l'app */
+.muted{color:var(--text2)} .small{font-size:13px}
+
+header{background:var(--card);box-shadow:0 1px 0 var(--line)}
+header nav{margin:0;padding:0 28px;display:flex;gap:4px}
+header a{display:block;padding:14px 16px;line-height:20px;font-size:15px;font-weight:500;color:var(--text);text-decoration:none;border-bottom:3px solid transparent}
+header a:hover{color:var(--brand)}
+header a[aria-current="page"]{color:var(--brand);border-bottom-color:var(--brand)}
+header a.brand{font-weight:600;font-size:19px;line-height:26px;color:var(--brand);letter-spacing:-.02em;padding:11px 16px 11px 0;margin-right:12px}
+header a:focus-visible{outline:2px solid var(--brand);outline-offset:-2px}
+
+main{max-width:1000px;margin:0 auto;padding:28px 28px 70px}
+.lead{font-size:17px;margin-top:10px}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:1fr 1fr} .g3{grid-template-columns:repeat(3,1fr)}
+@media (max-width:800px){.g2,.g3{grid-template-columns:1fr}}
+.card{background:var(--card);box-shadow:0 1px 0 var(--line);padding:16px 18px;min-width:0}
+.card.tube{border-top:4px solid var(--tube)} .card.niv{border-top:4px solid var(--niv)} .card.first{border-top:4px solid var(--text)}
+.card h3{margin-bottom:6px}
+.card ul{margin:8px 0 0;padding-left:18px} .card li{margin:3px 0}
+.big{font-size:34px;line-height:1.1;font-weight:700;font-variant-numeric:tabular-nums}
+.note{background:var(--tint);border-left:4px solid var(--brand);padding:12px 16px;margin-top:16px}
+
+/* comparació amb la regla senzilla */
+.cmp h3{margin-bottom:12px}
+.vars table{margin-top:6px}
+.vars td:first-child{width:30%;font-weight:600}
+.vars td.pw{white-space:nowrap;font-weight:700;font-variant-numeric:tabular-nums}
+.vars td.pw span{display:block;font-weight:500;font-size:12px;color:var(--text2)}
+.vars tr.grp td{font-weight:600;font-size:12.5px;color:var(--text2);text-transform:uppercase;letter-spacing:.04em;background:var(--bg);padding-top:9px}
+.vars .f{font-variant-numeric:tabular-nums;background:var(--bg);padding:1px 5px;white-space:nowrap}
+sup{font-size:10px;line-height:0}
+.bars{display:grid;grid-template-columns:150px 1fr 90px;gap:8px 12px;align-items:center;font-size:14px}
+.bars .bar{height:14px;background:#ecebeb;position:relative}
+.bars .bar i{position:absolute;left:0;top:0;bottom:0}
+.bars b{font-variant-numeric:tabular-nums;text-align:right}
+.saved{margin-top:12px;padding-top:10px;border-top:1px solid var(--line);font-size:14px}
+.saved .big{font-size:28px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th{text-align:left;font-weight:500;color:var(--text2);border-bottom:2px solid var(--line);padding:7px 6px}
+td{border-bottom:1px solid var(--grid);padding:7px 6px;vertical-align:top}
+td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+</style>
+</head>
+<body>
+<header>
+  <nav aria-label="Seccions">
+    <a href="/" class="brand">bitsxela</a>
+    <a href="/dashboard">Dashboard</a>
+    <a href="/model" aria-current="page">El model</a>
+  </nav>
+</header>
+
+<main>
+  <h1>El model</h1>
+  <p class="lead">A cada visita, el model estima la probabilitat que el pacient arribi a necessitar gastrostomia
+    o ventilació no invasiva (VNI) en els propers 3, 6 i 12 mesos, i quina de les dues arribarà primer.
+    Fa servir només dades que qualsevol consulta d'ELA ja recull.</p>
+
+  <h2>Què prediu el model?</h2>
+  <p>Prediu quan el pacient arriba a un llindar objectiu, no el dia del procediment, que depèn també de l'hospital i de la decisió del pacient.</p>
+  <div class="grid g3" style="margin-top:14px">
+    <div class="card tube"><h3>Gastrostomia</h3><p>El pes baixa un <b>10% o més</b> respecte del primer pes registrat.</p></div>
+    <div class="card niv"><h3>VNI</h3><p>La capacitat vital forçada (<b>FVC</b>) baixa per sota del <b>50%</b> de l'esperat,
+      el llindar habitual de les guies.</p></div>
+    <div class="card first"><h3>Quina arribarà primer?</h3><p>La probabilitat que la necessitat de VNI arribi abans que la de
+      gastrostomia, o al revés. Les guies recomanen fer la gastrostomia abans que la respiració sigui massa feble.</p></div>
+  </div>
+
+  <h2>Com llegir el dashboard</h2>
+  <div class="grid g3">
+    <div class="card"><h3>Risc a 3, 6 i 12 mesos</h3><p>«21% a 12 mesos» vol dir que, de cada 100 pacients com aquest,
+      uns 21 arriben a la necessitat en un any.</p></div>
+    <div class="card"><h3>Quina arribarà primer</h3><p>«59% VNI · 41% gastrostomia»: és més probable que la necessitat de
+      VNI arribi abans. Un bon moment per parlar de la gastrostomia.</p></div>
+    <div class="card"><h3>Quan ja hi ha arribat</h3><p>Si el pacient ja ha arribat a la necessitat, o ja porta el
+      tractament, el model deixa de predir-la i el dashboard ho diu.</p></div>
+  </div>
+
+  <h2>Què mira el model</h2>
+
+  <div class="card tube vars" style="margin-top:14px">
+    <h3>Gastrostomia: 9 variables</h3>
+    <table>
+      <thead><tr><th>Variable</th><th>Com s'obté</th><th>Pes</th></tr></thead>
+      <tbody>
+        <tr class="grp"><td colspan="3">Dades directes</td></tr>
+        <tr><td>Parla + salivació</td><td>Preguntes 1 + 2 de l'ALSFRS-R (0–8), de l'última ALSFRS-R completa dels darrers 90 dies.</td><td class="pw">×0,99<span>per +1 punt</span></td></tr>
+        <tr><td>Deglució</td><td>Pregunta 3 de l'ALSFRS-R (0–4), de la mateixa ALSFRS-R.</td><td class="pw">×1,01<span>per +1 punt</span></td></tr>
+        <tr><td>Capacitat vital (% de l'esperat)</td><td>L'última dels darrers 6 mesos.<sup>2</sup></td><td class="pw">×0,84<span>per +10 punts</span></td></tr>
+        <tr class="grp"><td colspan="3">Calculades</td></tr>
+        <tr><td>Velocitat de pèrdua de parla + salivació des dels primers símptomes</td><td><span class="f">(8 − (parla + salivació)) ÷ mesos des dels primers símptomes</span>, en punts per mes.</td><td class="pw">×1,22<span>per +0,1 punts/mes</span></td></tr>
+        <tr><td>Velocitat recent de parla + salivació</td><td>Pendent d'una recta ajustada a parla + salivació de les visites dels darrers 6 mesos, en punts per mes.<sup>1</sup></td><td class="pw">×1,01<span>per +0,1 punts/mes</span></td></tr>
+        <tr><td>Tendència del pes</td><td>Pendent d'una recta ajustada al pes dels darrers 6 mesos, expressat en % del primer pes d'aquests 6 mesos: % de pes perdut per mes.<sup>1</sup></td><td class="pw">×1,05<span>per +1 %/mes</span></td></tr>
+        <tr><td>Pes perdut fins ara</td><td><span class="f">100 × (1 − últim pes ÷ primer pes registrat)</span>, en %.</td><td class="pw">×1,35<span>per +1 %</span></td></tr>
+        <tr><td>Índex de massa corporal</td><td><span class="f">últim pes (kg) ÷ alçada (m)²</span>.</td><td class="pw">×1,02<span>per +1 kg/m²</span></td></tr>
+        <tr><td>Mesos des dels primers símptomes</td><td><span class="f">(data de la visita − data dels primers símptomes) ÷ 30,44</span>.</td><td class="pw">×0,82<span>per +12 mesos</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card niv vars" style="margin-top:16px">
+    <h3>VNI: 7 variables</h3>
+    <table>
+      <thead><tr><th>Variable</th><th>Com s'obté</th><th>Pes</th></tr></thead>
+      <tbody>
+        <tr class="grp"><td colspan="3">Dades directes</td></tr>
+        <tr><td>Capacitat vital (% de l'esperat)</td><td>L'última dels darrers 6 mesos.<sup>2</sup></td><td class="pw">×0,40<span>per +10 punts</span></td></tr>
+        <tr><td>Dificultat per respirar</td><td>Preguntes 10 + 11 de l'ALSFRS-R, dispnea + ortopnea (0–8), de l'última ALSFRS-R completa dels darrers 90 dies.</td><td class="pw">×1,05<span>per +1 punt</span></td></tr>
+        <tr class="grp"><td colspan="3">Calculades</td></tr>
+        <tr><td>Velocitat de caiguda de la capacitat vital des dels primers símptomes</td><td><span class="f">(100 − capacitat vital) ÷ mesos des dels primers símptomes</span>, en punts per mes (suposa que era del 100% a l'inici).</td><td class="pw">×0,78<span>per +1 punt/mes</span></td></tr>
+        <tr><td>Velocitat recent de la capacitat vital</td><td>Pendent d'una recta ajustada a les capacitats vitals dels darrers 6 mesos, en punts per mes.<sup>1</sup></td><td class="pw">×1,04<span>per +1 punt/mes</span></td></tr>
+        <tr><td>Velocitat de caiguda de l'ALSFRS-R total des dels primers símptomes</td><td><span class="f">(48 − ALSFRS-R total) ÷ mesos des dels primers símptomes</span>, en punts per mes.</td><td class="pw">×1,96<span>per +0,5 punts/mes</span></td></tr>
+        <tr><td>Velocitat recent de l'ALSFRS-R total</td><td>Pendent d'una recta ajustada a l'ALSFRS-R total de les visites dels darrers 6 mesos, en punts per mes.<sup>1</sup></td><td class="pw">×1,07<span>per +0,5 punts/mes</span></td></tr>
+        <tr><td>Mesos des dels primers símptomes</td><td>Com al model de gastrostomia.</td><td class="pw">×0,87<span>per +12 mesos</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card first vars" style="margin-top:16px">
+    <h3>Quina arribarà primer: 14 variables</h3>
+    <p>Les dels dos models junts (la capacitat vital i els mesos des dels primers símptomes hi surten un sol cop).</p>
+  </div>
+
+  <div class="card" style="margin-top:16px">
+    <h3>Regles comunes</h3>
+    <ul>
+      <li><sup>1</sup> <b>Velocitats recents:</b> calen 2 mesures en 6 mesos, separades 45 dies o més.</li>
+      <li><sup>2</sup> <b>Capacitat vital:</b> el millor intent, en % de l'esperat (SVC si no hi ha FVC).</li>
+      <li><b>Dades que falten:</b> s'omplen amb la mediana i el model sap que falten.</li>
+      <li><b>No es fan servir:</b> l'edat, la medicació ni les preguntes 5b i 12.</li>
+    </ul>
+  </div>
+
+  <h2>Millora respecte d'una regla senzilla</h2>
+  <p><b>La regla senzilla</b> és el que faria un metge sense el model: <b>allargar en línia recta</b> la mesura que
+    defineix la necessitat i mirar quan arriba al llindar.</p>
+  <div class="grid g2" style="margin-top:14px">
+    <div class="card niv"><h3>Regla per a la VNI</h3><p>Línia recta amb les FVC dels darrers 6 mesos fins al 50%. Si només
+      hi ha una FVC, es compta la caiguda des dels primers símptomes.</p></div>
+    <div class="card tube"><h3>Regla per a la gastrostomia</h3><p>Línia recta amb el pes dels darrers 6 mesos fins a haver
+      perdut el 10%.</p></div>
+  </div>
+
+  <div class="card cmp" style="margin-top:16px">
+      <h3>Error en el moment de la necessitat</h3>
+      <p class="small muted" style="margin:-6px 0 12px">Mesos d'error de mitjana, en els pacients que hi arriben.</p>
+      <div class="bars">
+        <span>VNI · regla</span><span class="bar"><i style="width:90%;background:var(--rule)"></i></span><b>8,1 mesos</b>
+        <span>VNI · model</span><span class="bar"><i style="width:38%;background:var(--niv)"></i></span><b>3,4 mesos</b>
+        <span>Gastrostomia · regla</span><span class="bar"><i style="width:81%;background:var(--rule)"></i></span><b>7,3 mesos</b>
+        <span>Gastrostomia · model</span><span class="bar"><i style="width:37%;background:var(--tube)"></i></span><b>3,3 mesos</b>
+      </div>
+      <div class="saved"><span class="big">4–5 mesos</span> d'error menys amb el model
+        <span class="small muted">(VNI 4,7; gastrostomia 4,0)</span></div>
+  </div>
+  <div class="note"><b>Per què no diu una data:</b> vam provar de predir el mes exacte, però no era prou precís (uns
+    3 mesos d'error, com dir el mateix mes a tothom). Per això el dashboard mostra el <b>risc</b>.</div>
+
+  <h2>Com de fiable és</h2>
+  <div class="grid g2">
+    <div class="card">
+      <h3>Provat amb 13.717 pacients</h3>
+      <p>De 44 assajos clínics (base de dades PRO-ACT), sempre amb pacients que el model no havia vist.</p>
+      <p>Els percentatges encerten: quan diu un 35%, passa en un 34%.</p>
+    </div>
+    <div class="card">
+      <h3>Encara no provat en una consulta</h3>
+      <p>Els pacients d'assaig són més joves i lents. En bulbars, grans i ràpids el model dona 2–5 punts de risc de menys.
+        Abans de fer-lo servir en un hospital cal ajustar-lo amb pacients del centre.</p>
+    </div>
+  </div>
+
+</main>
+</body>
+</html>
